@@ -3,424 +3,1553 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Root Academy — Teach & Learn the ROOT Board Game</title>
-<meta name="description" content="Everything you need to teach and learn ROOT: the asymmetric woodland wargame. Rules, factions, strategies, quirks, expansions, glossary, and interactive tools. English & فارسی.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101418'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Root — A Papercut Manual of the Woodland Wars</title>
+<meta name="description" content="A dynamic, interactive papercut manual for the ROOT board game. Rules, factions, strategy, glossary, quizzes, battle map. English & فارسی. Dark & light themes.">
+
+<!-- Fonts: Fraunces (display, papercut craft) + Inter (body) + JetBrains Mono (numbers) + Vazirmatn (Persian) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- GSAP for scroll choreography -->
+<script src="https://cdn.jsdelivr.net/gh/nateherkai/scroll-craft@main/engine/scrollcraft.js" defer></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f5efe0'/%3E%3Cpath d='M12 44 L32 16 L52 44 Z' fill='%23c8531a'/%3E%3C/svg%3E">
+
 <style>
-/* ============ THEME TOKENS ============ */
-:root{
-  --accent:#e8a33d;            /* ember gold — ONE brand accent */
-  --accent-2:#4f9e6b;          /* moss green (semantic: faction/craft) */
-  --accent-3:#7a6fd0;          /* twilight violet (semantic: magic) */
-  --danger:#d1584f;            /* semantic error/combat */
-  --ok:#58a06b;                /* semantic success */
+/* ============================================================
+   PAPERCUT DESIGN TOKENS — layered paper aesthetic
+   Light = warm cream paper; Dark = deep forest night
+   ============================================================ */
+:root {
+  /* paper / surface */
+  --paper:        #f5efe0;
+  --paper-2:      #ede5d2;
+  --paper-3:      #e2d8c0;
+  --card:         #faf4e6;
+  --card-2:       #f0e8d2;
+  --ink:          #1a1410;
+  --ink-2:        #2e2520;
+  --ink-3:        #5e544a;
+  --ink-4:        #8a7f72;
+  --border:       #c9bda5;
+  --border-2:     #a89878;
+  /* accents */
+  --ember:        #c8531a;   /* primary — burnt orange / forest ember */
+  --ember-2:      #a53f0e;
+  --forest:       #2d5a3f;   /* secondary — deep moss */
+  --forest-2:     #1e3f2a;
+  --gold:         #c89525;   /* papercut edge highlight */
+  --danger:       #a8341e;
+  --ok:           #2d5a3f;
+  /* shadows: deep paper layers */
+  --sh-1:  0 1px 0 rgba(95,80,55,.18), 0 2px 6px rgba(95,80,55,.10);
+  --sh-2:  0 1px 0 rgba(95,80,55,.22), 0 6px 18px rgba(95,80,55,.18);
+  --sh-3:  0 1px 0 rgba(95,80,55,.25), 0 14px 36px rgba(95,80,55,.24);
+  --sh-inset: inset 0 1px 0 rgba(255,245,220,.7);
+  /* paper edge / cut */
+  --cut-soft: 14px;
+  --cut-mid: 22px;
+  --cut-big: 36px;
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme: light;
 }
-/* Dark (default) — tinted charcoal */
-[data-theme="dark"]{
-  --bg:#101418; --bg-2:#161b20; --bg-3:#1d242b;
-  --card:#1a2026; --card-2:#222a33;
-  --fg:#e9edf0; --fg-2:#aab4bd; --fg-3:#7c8791;
-  --border:#2a333d; --border-2:#38444f;
-  --ring:rgba(232,163,61,.35);
-  --shadow:0 8px 30px rgba(0,0,0,.45);
-  color-scheme:dark;
+
+[data-theme="dark"] {
+  --paper:        #0e1a14;
+  --paper-2:      #14241a;
+  --paper-3:      #1a2c20;
+  --card:         #14221b;
+  --card-2:       #1b2e23;
+  --ink:          #f1e7c8;
+  --ink-2:        #d6c9a4;
+  --ink-3:        #a59976;
+  --ink-4:        #6e6450;
+  --border:       #2d4334;
+  --border-2:     #3d5848;
+  --ember:        #e87a3a;
+  --ember-2:      #c8531a;
+  --forest:       #5fa37a;
+  --forest-2:     #3d7657;
+  --gold:         #e8b94a;
+  --sh-1:  0 1px 0 rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.45);
+  --sh-2:  0 1px 0 rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.55);
+  --sh-3:  0 1px 0 rgba(0,0,0,.55), 0 14px 36px rgba(0,0,0,.65);
+  --sh-inset: inset 0 1px 0 rgba(232,185,74,.16);
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme: dark;
 }
-/* Light */
-[data-theme="light"]{
-  --bg:#f4f6f5; --bg-2:#ecedeb; --bg-3:#e2e5e2;
-  --card:#ffffff; --card-2:#f4f7f5;
-  --fg:#1a2220; --fg-2:#3d4a45; --fg-3:#6a7a74;
-  --border:#d8ddda; --border-2:#c3cbc6;
-  --ring:rgba(200,140,30,.25);
-  --shadow:0 8px 26px rgba(30,40,35,.12);
-  color-scheme:light;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .5s ease, color .5s ease;
+  position: relative;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg); color:var(--fg);
-  line-height:1.6; min-height:100vh; transition:background .35s,color .35s;
-  background-image:
-    radial-gradient(1200px 500px at 80% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent),
-    radial-gradient(900px 600px at -10% 30%, color-mix(in srgb, var(--accent-3) 7%, transparent), transparent);
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: var(--paper-grain);
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  opacity: .55;
 }
-body[lang="fa"]{font-family:'Vazirmatn','Inter',sans-serif}
-a{color:var(--accent);text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+[data-theme="dark"] body::before { mix-blend-mode: screen; opacity: .35; }
+body[lang="fa"] { font-family: 'Vazirmatn', 'Inter', sans-serif; }
+body[lang="fa"] h1, body[lang="fa"] h2, body[lang="fa"] h3 { font-family: 'Vazirmatn', serif; }
 
-::selection{background:var(--accent);color:#17110a}
+a { color: var(--ember); text-decoration: none; }
+::selection { background: var(--ember); color: var(--paper); }
 
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px;border:2px solid var(--bg)}
-::-webkit-scrollbar-track{background:transparent}
+/* scrollbars */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--paper-2); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border: 2px solid var(--paper-2); border-radius: 7px; }
 
-/* ============ TOP BAR ============ */
-.topbar{
-  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:16px;padding:12px 22px;flex-wrap:wrap;
+/* ============================================================
+   CUSTOM CURSOR + MAGNETIC POINTER TRAIL
+   ============================================================ */
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  will-change: transform;
 }
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.15rem}
-.brand .logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 40%,#000));
-  color:#221403;font-size:1.25rem}
-.brand .tag{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);display:block;line-height:1}
-.toolbar{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.iconbtn{
-  border:1px solid var(--border);background:var(--card);color:var(--fg);
-  width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.05rem;
-  display:grid;place-items:center;transition:.2s;
+.cursor-dot { width: 8px; height: 8px; background: var(--ember); transform: translate(-50%,-50%); transition: width .2s, height .2s, background .2s; }
+.cursor-ring { width: 38px; height: 38px; border: 1.5px solid var(--ink); transform: translate(-50%,-50%); transition: width .3s, height .3s, border-color .3s; }
+.cursor-dot.hover { width: 16px; height: 16px; background: var(--ink); }
+.cursor-ring.hover { width: 60px; height: 60px; border-color: var(--ember); }
+@media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.topbar {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  z-index: 100;
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  box-shadow: var(--sh-2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: calc(100vw - 36px);
 }
-.iconbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.langswitch{border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:10px;overflow:hidden;display:flex}
-.langswitch button{border:0;background:transparent;padding:8px 14px;cursor:pointer;font-weight:700;color:var(--fg-2);font-family:inherit;transition:.2s}
-.langswitch button.active{background:var(--accent);color:#221403}
-.langswitch button:not(.active):hover{color:var(--accent)}
-
-/* ============ NAV ============ */
-nav{position:sticky;top:61px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);overflow-x:auto}
-nav ul{display:flex;list-style:none;gap:4px;padding:6px 14px;min-width:max-content}
-nav a{display:block;padding:9px 14px;border-radius:9px;color:var(--fg-2);font-weight:600;font-size:.9rem;transition:.2s;white-space:nowrap}
-nav a:hover{color:var(--fg);background:var(--card)}
-nav a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
-
-/* ============ HERO ============ */
-.hero{position:relative;overflow:hidden;padding:70px 22px 90px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:
-    radial-gradient(circle at 20% 60%, color-mix(in srgb,var(--accent-3) 12%,transparent), transparent 50%),
-    radial-gradient(circle at 80% 40%, color-mix(in srgb,var(--accent) 10%,transparent), transparent 55%);
+.topbar .brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 1.15rem;
+  letter-spacing: -.02em;
+  color: var(--ink);
 }
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:7px 16px;border-radius:100px;background:var(--card)}
-.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.01em}
-body[lang="fa"] .hero h1{font-family:'Vazirmatn',sans-serif;font-weight:900}
-.hero h1 em{font-style:italic;color:var(--accent)}
-.hero p.sub{max-width:680px;margin:22px auto 30px;color:var(--fg-2);font-size:1.12rem}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{border:0;cursor:pointer;font-weight:700;padding:13px 26px;border-radius:12px;font-size:.98rem;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
-.btn.primary{background:var(--accent);color:#221403}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,163,61,.35)}
-.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--border)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.stat-strip{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 26px;min-width:130px}
-.stat .n{font-size:1.7rem;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace}
-.stat .l{font-size:.78rem;color:var(--fg-3);font-weight:600;letter-spacing:.03em}
+body[lang="fa"] .topbar .brand { font-family: 'Vazirmatn', serif; }
+.topbar .brand .leaf {
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  background: var(--ember);
+  color: var(--paper);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  box-shadow: var(--sh-inset);
+}
+.topbar nav {
+  display: flex; gap: 4px; align-items: center;
+}
+.topbar nav a {
+  font-size: .82rem; font-weight: 600;
+  color: var(--ink-2);
+  padding: 6px 12px;
+  border-radius: 100px;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+.topbar nav a:hover, .topbar nav a.active {
+  color: var(--paper);
+  background: var(--ink);
+}
+.topbar .tools { display: flex; gap: 6px; align-items: center; }
+.langswitch, .themeswitch {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.langswitch button, .themeswitch button {
+  border: 0; background: transparent;
+  padding: 6px 11px; cursor: pointer;
+  font-weight: 700; color: var(--ink-2);
+  font-family: inherit; font-size: .78rem;
+  transition: all .2s;
+}
+.langswitch button.active, .themeswitch button.active {
+  background: var(--ink); color: var(--paper);
+}
+.langswitch button:not(.active):hover, .themeswitch button:not(.active):hover {
+  color: var(--ember);
+}
 
-/* ============ SECTIONS ============ */
-main{max-width:1150px;margin:0 auto;padding:0 22px 90px}
-section{scroll-margin-top:130px;padding:56px 0 10px}
-.sec-head{max-width:820px;margin-bottom:34px}
-.sec-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;line-height:1.15}
-body[lang="fa"] .sec-head h2{font-family:'Vazirmatn',sans-serif;font-weight:900}
-.sec-head p{color:var(--fg-2);margin-top:12px;font-size:1.05rem}
+/* ============================================================
+   PARTICLE LAYER (floating leaves & embers)
+   ============================================================ */
+#particles {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  opacity: .5;
+}
+[data-theme="dark"] #particles { opacity: .35; }
 
-/* ============ CARDS / GRID ============ */
-.grid{display:grid;gap:18px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:.22s;position:relative}
-.card:hover{transform:translateY(-3px);border-color:var(--border-2);box-shadow:var(--shadow)}
-.card h3{font-size:1.12rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:9px}
-.card p{color:var(--fg-2);font-size:.95rem}
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+main { position: relative; z-index: 2; }
+section {
+  position: relative;
+  padding: 100px 28px 80px;
+  max-width: 1320px; margin: 0 auto;
+}
+@media (max-width: 768px) { section { padding: 70px 18px 60px; } }
 
-.phase-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.phase{background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
-.phase .ph-ic{font-size:2rem;margin-bottom:8px}
-.phase h4{font-weight:800;margin-bottom:5px}
-.phase .en{font-size:.72rem;color:var(--fg-3);text-transform:uppercase;letter-spacing:.1em}
-.phase p{font-size:.85rem;color:var(--fg-2);margin-top:8px}
+/* ============================================================
+   HERO — papercut woodland scene with layered SVG
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  padding: 130px 28px 80px;
+  display: grid; grid-template-columns: 1.05fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1320px; margin: 0 auto;
+}
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; padding: 110px 22px 60px; gap: 40px; } }
 
-/* ============ FACTION FILTER ============ */
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1px solid var(--border);background:var(--card);color:var(--fg-2);padding:8px 16px;border-radius:100px;cursor:pointer;font-weight:600;font-size:.86rem;transition:.2s;font-family:inherit}
-.chip:hover{color:var(--fg);border-color:var(--accent)}
-.chip.active{background:var(--accent);color:#221403;border-color:var(--accent)}
-.searchbox{flex:1;min-width:220px;position:relative;margin-top:14px}
-.searchbox input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:10px 18px 10px 40px;color:var(--fg);font-family:inherit;font-size:.92rem;transition:.2s}
-.searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-.searchbox .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+.hero-copy { position: relative; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ember);
+  padding: 8px 16px;
+  background: var(--card);
+  border: 1px solid var(--ember);
+  border-radius: 100px;
+  margin-bottom: 24px;
+  box-shadow: var(--sh-1);
+}
+.hero-eyebrow::before {
+  content: ""; width: 6px; height: 6px;
+  background: var(--ember); border-radius: 50%;
+  box-shadow: 0 0 12px var(--ember);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.6} }
 
-/* ============ FACTION CARDS ============ */
-.faction-card{cursor:pointer}
-.faction-card .fc-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
-.faction-card .fc-emoji{font-size:2rem;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--border)}
-.faction-card .fc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.pill{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:100px;letter-spacing:.03em;text-transform:uppercase}
-.pill.score{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
-.pill.base{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
-.pill.exp{background:color-mix(in srgb,var(--accent-3) 16%,transparent);color:var(--accent-3);border:1px solid color-mix(in srgb,var(--accent-3) 35%,transparent)}
-.faction-card.hidden{display:none}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  line-height: .92;
+  letter-spacing: -.035em;
+  color: var(--ink);
+  margin-bottom: 28px;
+  font-variation-settings: "opsz" 120, "SOFT" 50;
+}
+.hero h1 em {
+  font-style: italic; font-weight: 500;
+  color: var(--ember);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.hero h1 .word { display: inline-block; opacity: 0; transform: translateY(40px) rotate(8deg); }
 
-/* ============ MODAL ============ */
-.modal-backdrop{position:fixed;inset:0;background:rgba(8,11,13,.72);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
-.modal-backdrop.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--border-2);border-radius:20px;max-width:820px;width:100%;padding:30px;box-shadow:var(--shadow);animation:modalIn .25s ease}
-@keyframes modalIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.modal .m-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.modal .m-emoji{font-size:2.6rem;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--border)}
-.modal .m-head h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;line-height:1.1}
-body[lang="fa"] .modal .m-head h3{font-family:'Vazirmatn'}
-.modal .m-sub{color:var(--fg-3);font-size:.9rem;margin-top:4px}
-.modal .m-close{margin-left:auto;background:var(--card-2);border:1px solid var(--border);color:var(--fg);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem}
-.modal h4{font-size:1.05rem;font-weight:800;margin:20px 0 8px;color:var(--accent)}
-.modal ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.modal ul li{display:flex;gap:10px;color:var(--fg-2);font-size:.95rem}
-.modal ul li::before{content:"◆";color:var(--accent);font-size:.7rem;margin-top:6px}
-.modal .close-row{margin-top:24px;text-align:right}
+.hero-sub {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: var(--ink-2);
+  max-width: 520px;
+  margin-bottom: 36px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* ============ STRATEGY / QUIRKS ============ */
-.accordion{border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px;background:var(--card)}
-.acc-head{width:100%;background:transparent;border:0;text-align:left;padding:16px 20px;cursor:pointer;font-family:inherit;font-size:1rem;font-weight:700;color:var(--fg);display:flex;align-items:center;gap:12px;transition:.2s}
-.acc-head:hover{background:var(--card-2)}
-.acc-head .arr{margin-left:auto;transition:transform .3s;color:var(--accent)}
-.accordion.open .acc-head .arr{transform:rotate(180deg)}
-.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.acc-body .inner{padding:4px 20px 20px;color:var(--fg-2);font-size:.95rem}
-.acc-head .q-ic{font-size:1.3rem}
-.warn{display:flex;gap:12px;background:color-mix(in srgb,var(--danger) 10%,var(--card));border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--fg)}
-.tip{display:flex;gap:12px;background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--fg)}
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 16px 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  font-weight: 700; font-size: .95rem;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: all .15s ease;
+  text-decoration: none;
+  position: relative;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.btn.primary {
+  background: var(--ember); color: var(--paper);
+  border-color: var(--ember-2);
+  box-shadow: 4px 4px 0 var(--ember-2);
+}
+.btn.primary:hover { box-shadow: 6px 6px 0 var(--ember-2); }
+.btn.ghost {
+  background: transparent; color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink-4);
+  border-color: var(--ink-3);
+}
+.btn.ghost:hover { box-shadow: 6px 6px 0 var(--ink-3); }
 
-/* ============ QUICK FACTS TABLE ============ */
-table{width:100%;border-collapse:collapse;font-size:.93rem}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border)}
-th{color:var(--fg-3);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;background:var(--card-2)}
-tr:hover td{background:var(--card-2)}
-body[lang="fa"] th,body[lang="fa"] td{text-align:right}
+/* Hero stats */
+.hero-stats {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1.5px dashed var(--border-2);
+}
+.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat .n {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--ember);
+  font-variation-settings: "opsz" 120;
+  line-height: 1;
+}
+.hero-stat .l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
 
-/* ============ GLOSSARY ============ */
-.gloss-search{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.gloss-search input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 18px;color:var(--fg);font-family:inherit}
-.gloss-search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-.gloss-list{columns:2;column-gap:26px}
-.gterm{break-inside:avoid;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:12px}
-.gterm .t{font-weight:800;color:var(--accent)}
-.gterm .d{color:var(--fg-2);font-size:.9rem;margin-top:3px}
-@media(max-width:700px){.gloss-list{columns:1}}
+/* ============================================================
+   HERO SCENE — papercut woodland SVG
+   ============================================================ */
+.hero-scene {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+  perspective: 1200px;
+}
+.papercut-stage {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  animation: floatStage 8s ease-in-out infinite;
+}
+@keyframes floatStage {
+  0%,100%{transform:translateY(0) rotateY(0)}
+  50%{transform:translateY(-12px) rotateY(2deg)}
+}
+.papercut-layer {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 8px 12px rgba(60,40,20,.25))
+          drop-shadow(0 2px 2px rgba(60,40,20,.18));
+}
+.layer-1 { animation: layerDrift1 12s ease-in-out infinite; }
+.layer-2 { animation: layerDrift2 9s ease-in-out infinite; }
+.layer-3 { animation: layerDrift3 14s ease-in-out infinite; }
+@keyframes layerDrift1 { 0%,100%{transform:translate(0,0) rotate(0)} 50%{transform:translate(2px,-4px) rotate(.3deg)} }
+@keyframes layerDrift2 { 0%,100%{transform:translate(0,0) rotate(0)} 50%{transform:translate(-3px,3px) rotate(-.4deg)} }
+@keyframes layerDrift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(2px,2px)} }
 
-/* ============ QUIZ ============ */
-.quiz-q{display:none}
-.quiz-q.active{display:block;animation:fadeIn .3s}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.quiz-q h3{font-size:1.3rem;font-weight:800;margin-bottom:18px}
-.q-opts{display:flex;flex-direction:column;gap:11px}
-.q-opt{border:1px solid var(--border);background:var(--card);color:var(--fg);padding:15px 18px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.98rem;text-align:left;transition:.18s}
-.q-opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(4px)}
-.q-opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.q-opt.wrong{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,var(--card))}
-.q-opt:disabled{cursor:default}
-.quiz-foot{display:flex;align-items:center;gap:14px;margin-top:22px}
-.progress-track{flex:1;height:8px;background:var(--card-2);border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;background:var(--accent);width:0;transition:width .3s}
-.quiz-score{font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace}
-.quiz-result{display:none;text-align:center;padding:30px}
-.quiz-result .big{font-size:4rem}
-.quiz-result h3{font-size:1.6rem;margin:14px 0 8px}
-.quiz-result p{color:var(--fg-2);max-width:520px;margin:0 auto 22px}
+.hero-tag {
+  position: absolute; top: -10px; right: -10px;
+  background: var(--ink); color: var(--paper);
+  padding: 8px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  border-radius: 100px;
+  box-shadow: var(--sh-2);
+  transform: rotate(8deg);
+  z-index: 5;
+}
 
-/* ============ FACTION QUIZ ============ */
-.fq-q{display:none}
-.fq-q.active{display:block;animation:fadeIn .3s}
-.fq-q h3{font-size:1.15rem;font-weight:800;margin-bottom:16px}
-.fq-result{display:none;text-align:center}
-.fq-result .repo{font-size:4rem}
-.fq-result h3{font-size:1.6rem;margin:12px 0 6px;color:var(--accent)}
-.fq-result p{color:var(--fg-2);max-width:560px;margin:0 auto}
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 40px; margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.sec-head .left { max-width: 720px; }
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 16px;
+}
+.sec-eyebrow::before {
+  content: ""; display: inline-block;
+  width: 28px; height: 2px;
+  background: var(--ember);
+}
+.sec-head h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.0;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 100, "SOFT" 60;
+}
+.sec-head h2 em {
+  font-style: italic; font-weight: 400;
+  color: var(--ember);
+}
+.sec-head .right {
+  max-width: 380px;
+  font-size: 1rem;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.sec-head .right b { color: var(--ember); font-weight: 700; }
 
-/* ============ TURN HELPER ============ */
-.helper{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;max-width:760px;margin:34px auto 0}
-.helper .step{display:flex;gap:15px;padding:15px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
-.helper .step:last-child{border:0}
-.helper .step .n{width:34px;height:34px;flex:none;border-radius:50%;background:var(--accent);color:#221403;font-weight:800;display:grid;place-items:center;font-family:'JetBrains Mono',monospace}
-.helper .step .txt{flex:1}
-.helper .step .txt b{display:block}
-.helper .step .txt span{color:var(--fg-2);font-size:.9rem}
-.helper .chk{width:22px;height:22px;margin-top:6px;accent-color:var(--accent);cursor:pointer}
-.helper-progress{margin-bottom:20px}
-.helper-progress .bar{height:8px;background:var(--card-2);border-radius:6px;overflow:hidden}
-.helper-progress .fill{height:100%;background:var(--ok);width:0;transition:width .3s}
-.helper-progress .lbl{font-size:.8rem;color:var(--fg-3);margin-top:6px;font-family:'JetBrains Mono',monospace}
-.helper .reset{background:var(--card-2);border:1px solid var(--border);color:var(--fg-2);padding:8px 16px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:.85rem;margin-top:8px}
-.helper .reset:hover{color:var(--accent)}
+/* ============================================================
+   CARDS / GRID
+   ============================================================ */
+.grid { display: grid; gap: 22px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 
-/* ============ EXPANSIONS ============ */
-.exp-card{border-left:4px solid var(--accent)}
-.exp-card .exp-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.badge{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--card-2);border:1px solid var(--border-2);color:var(--fg-2)}
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--cut-soft);
+  padding: 24px;
+  box-shadow: var(--sh-2);
+  transition: all .3s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.4) 0%, transparent 50%);
+  pointer-events: none; opacity: .5;
+}
+[data-theme="dark"] .card::before {
+  background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 50%);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-3);
+  border-color: var(--border-2);
+}
+.card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem; font-weight: 700;
+  letter-spacing: -.01em;
+  margin-bottom: 10px;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 9px;
+  line-height: 1.2;
+}
+body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
+.card p { color: var(--ink-2); font-size: .95rem; line-height: 1.65; }
+.card .ic { font-size: 1.4rem; }
 
-/* ============ FOOTER ============ */
-footer{border-top:1px solid var(--border);padding:34px 22px;text-align:center;color:var(--fg-3);font-size:.86rem;background:var(--bg-2)}
-footer .disclaimer{max-width:760px;margin:10px auto 0;font-size:.78rem;line-height:1.5}
+/* corner cut decoration */
+.card.cut-corner {
+  --notch: 22px;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
 
-.prose{max-width:780px}
-.prose p{color:var(--fg-2);margin-bottom:14px;font-size:1rem}
-.prose b,.prose strong{color:var(--fg)}
-.prose ul{color:var(--fg-2);padding-left:20px;display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-body[lang="fa"] .prose ul{padding-left:0;padding-right:20px}
-.prose h3{color:var(--fg)}
+/* ============================================================
+   FACTION CARDS — interactive papercut
+   ============================================================ */
+.faction-card {
+  --tilt: 0deg;
+  cursor: pointer;
+  transform: perspective(800px) rotateY(var(--tilt));
+  transition: transform .15s ease, box-shadow .25s ease;
+  padding: 0;
+  will-change: transform;
+}
+.faction-card .fc-art {
+  aspect-ratio: 4/3;
+  display: grid; place-items: center;
+  background: var(--paper-2);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--border);
+}
+.faction-card .fc-art svg { width: 70%; height: 70%; filter: drop-shadow(0 6px 8px rgba(60,40,20,.3)); }
+.faction-card .fc-art .badge {
+  position: absolute; top: 14px; left: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 10px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 100px;
+}
+.faction-card .fc-body { padding: 22px 24px 26px; }
+.faction-card h3 { font-size: 1.4rem; margin-bottom: 4px; }
+.faction-card .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 12px;
+}
+.faction-card .diff {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; font-weight: 600;
+  color: var(--ink-3);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-2);
+}
+.faction-card .diff .star { color: var(--gold); }
+.faction-card.hidden { display: none; }
 
-.steps{display:flex;flex-direction:column;gap:0}
-.step-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
-.step-item:last-child{border:0}
-.step-num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card-2);border:1px solid var(--accent);color:var(--accent);font-weight:800;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:.9rem}
-.step-item h4{font-size:1.02rem;font-weight:800;margin-bottom:4px}
-.step-item p{color:var(--fg-2);font-size:.92rem}
+/* filter chips */
+.filters {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.chip {
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-2);
+  padding: 9px 18px;
+  border-radius: 100px;
+  font-weight: 600; font-size: .82rem;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 3px 3px 0 var(--border-2);
+  transition: all .15s ease;
+}
+.chip:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--border-2); }
+.chip.active { background: var(--ember); color: var(--paper); border-color: var(--ember-2); box-shadow: 3px 3px 0 var(--ember-2); }
 
-@media(max-width:640px){
-  nav{top:110px}
-  section{scroll-margin-top:180px}
-  .toolbar{gap:8px}
+.searchbox {
+  flex: 1; min-width: 220px;
+  position: relative;
+}
+.searchbox input {
+  width: 100%;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 12px 18px 12px 44px;
+  color: var(--ink);
+  font-family: inherit; font-size: .92rem;
+  box-shadow: var(--sh-1);
+  transition: all .2s;
+}
+.searchbox input:focus {
+  outline: none; border-color: var(--ember);
+  box-shadow: 0 0 0 4px rgba(200,83,26,.15);
+}
+.searchbox .mag { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+
+/* ============================================================
+   MARQUEE / KINETIC STRIP
+   ============================================================ */
+.marquee {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 22px 0;
+  overflow: hidden;
+  border-top: 2px solid var(--border-2);
+  border-bottom: 2px solid var(--border-2);
+  position: relative;
+  transform: rotate(-1.5deg);
+  margin: 60px -20px;
+  box-shadow: var(--sh-2);
+}
+.marquee-track {
+  display: flex; gap: 50px; white-space: nowrap;
+  animation: marquee 40s linear infinite;
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem; font-weight: 700;
+  letter-spacing: -.02em;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 50px; }
+.marquee-track .dot { width: 14px; height: 14px; background: var(--ember); border-radius: 50%; flex: none; }
+.marquee-track .star { color: var(--ember); }
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(20,15,10,.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--cut-mid);
+  max-width: 880px; width: 100%;
+  padding: 0;
+  box-shadow: 12px 12px 0 var(--ink), 0 20px 60px rgba(0,0,0,.3);
+  animation: modalIn .35s cubic-bezier(.16,1,.3,1);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+@keyframes modalIn { from{opacity:0;transform:translateY(30px) scale(.96)} to{opacity:1;transform:none} }
+.modal-head {
+  padding: 28px 32px 24px;
+  display: flex; gap: 24px;
+  border-bottom: 1.5px dashed var(--border-2);
+  background: var(--card);
+  border-radius: var(--cut-mid) var(--cut-mid) 0 0;
+}
+.modal-art {
+  width: 110px; height: 110px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  display: grid; place-items: center;
+  flex: none;
+  box-shadow: var(--sh-1);
+}
+.modal-art svg { width: 78%; height: 78%; }
+.modal-head .meta { flex: 1; }
+.modal-head h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.1rem; font-weight: 700;
+  letter-spacing: -.025em;
+  margin-bottom: 6px;
+  color: var(--ink);
+  line-height: 1.0;
+}
+.modal-head .sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 6px;
+}
+.modal-head .meta .diff { color: var(--ink-3); font-size: .82rem; }
+.modal-body { padding: 28px 32px 8px; }
+.modal-body h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 700;
+  margin: 18px 0 10px;
+  color: var(--ember);
+  display: flex; align-items: center; gap: 8px;
+  letter-spacing: -.01em;
+}
+.modal-body h4::before { content: "◆"; font-size: .7rem; }
+.modal-body ul {
+  list-style: none; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.modal-body ul li {
+  padding: 9px 14px 9px 32px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  color: var(--ink-2);
+  font-size: .92rem;
+}
+.modal-body ul li::before {
+  content: "✂"; position: absolute; left: 12px; top: 9px;
+  color: var(--ember); font-size: .85rem;
+}
+.modal-body p { color: var(--ink-2); font-size: .95rem; line-height: 1.65; margin-bottom: 10px; }
+.modal-body .tip {
+  background: var(--paper-2);
+  border: 1.5px dashed var(--border-2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: .9rem;
+  color: var(--ink-2);
+}
+.modal-body .tip b { color: var(--ember); }
+.modal-foot {
+  padding: 20px 32px 28px;
+  display: flex; gap: 12px; justify-content: flex-end;
+}
+
+/* ============================================================
+   PHASES (turn clock diagram)
+   ============================================================ */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  margin: 20px 0;
+}
+@media (max-width: 720px) { .phases { grid-template-columns: 1fr; } }
+.phase {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  padding: 30px 22px;
+  position: relative;
+  text-align: center;
+  transition: all .25s ease;
+}
+.phase:hover { background: var(--card-2); transform: translateY(-3px); }
+.phase:nth-child(1) { border-radius: var(--cut-soft) 0 0 var(--cut-soft); }
+.phase:nth-child(3) { border-radius: 0 var(--cut-soft) var(--cut-soft) 0; }
+.phase .pnum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 8px;
+}
+.phase h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -.02em;
+}
+.phase .py {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem; color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.phase p { font-size: .88rem; color: var(--ink-2); }
+.phase .arrow {
+  position: absolute; right: -16px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px;
+  background: var(--ember);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--paper);
+  z-index: 2;
+  font-size: 1rem;
+  box-shadow: var(--sh-1);
+}
+@media (max-width: 720px) { .phase .arrow { display: none; } }
+
+/* ============================================================
+   ACCORDION (Quirks & Gremlins)
+   ============================================================ */
+.accordion {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--cut-soft);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--sh-1);
+  transition: all .2s;
+}
+.accordion:hover { border-color: var(--border-2); }
+.acc-head {
+  width: 100%;
+  background: transparent; border: 0;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink);
+  font-size: 1rem; font-weight: 700;
+  transition: all .2s;
+}
+.acc-head:hover { background: var(--card-2); }
+.acc-head .ic { font-size: 1.3rem; flex: none; }
+.acc-head .arr {
+  margin-left: auto;
+  width: 30px; height: 30px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ember);
+  font-size: .8rem;
+  transition: transform .3s, background .2s;
+}
+.accordion.open .acc-head .arr { transform: rotate(180deg); background: var(--ember); color: var(--paper); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.acc-body .inner {
+  padding: 0 22px 22px;
+  color: var(--ink-2);
+  font-size: .95rem;
+  line-height: 1.7;
+  border-top: 1.5px dashed var(--border-2);
+  padding-top: 18px;
+}
+
+/* ============================================================
+   EXPANSION CARDS
+   ============================================================ */
+.exp-card { position: relative; }
+.exp-card .num {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem; font-weight: 900;
+  font-style: italic;
+  color: var(--ember);
+  line-height: 1;
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.exp-card .meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 14px;
+}
+.exp-card .meta span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+.gloss-grid {
+  columns: 2; column-gap: 22px;
+}
+@media (max-width: 720px) { .gloss-grid { columns: 1; } }
+.gterm {
+  break-inside: avoid;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--sh-1);
+}
+.gterm .t {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 1.02rem;
+  color: var(--ember);
+  margin-bottom: 3px;
+  letter-spacing: -.01em;
+}
+.gterm .d { color: var(--ink-2); font-size: .85rem; line-height: 1.55; }
+
+/* ============================================================
+   TOOLS — quizzes + helper
+   ============================================================ */
+.tool-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--cut-mid);
+  padding: 28px 26px;
+  box-shadow: var(--sh-2);
+  max-width: 860px;
+  margin: 0 auto 30px;
+  position: relative;
+}
+.tool-card .tool-num {
+  position: absolute; top: -16px; right: 20px;
+  background: var(--ember);
+  color: var(--paper);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: .85rem;
+  box-shadow: var(--sh-1);
+  border: 2px solid var(--paper);
+}
+.tool-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -.01em;
+}
+.tool-card .tool-sub { color: var(--ink-2); font-size: .92rem; margin-bottom: 22px; }
+.quiz-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--ember);
+  margin-bottom: 14px;
+}
+.progress {
+  height: 8px; background: var(--paper-2);
+  border-radius: 100px; overflow: hidden;
+  margin-bottom: 18px;
+  border: 1.5px solid var(--border);
+}
+.progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--gold));
+  border-radius: 100px;
+  transition: width .4s ease;
+  width: 0;
+}
+.quiz-q h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem; font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.q-opts { display: flex; flex-direction: column; gap: 9px; }
+.q-opt {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all .15s;
+  position: relative;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--ember); transform: translateX(4px); }
+.q-opt.correct { background: var(--forest); color: var(--paper); border-color: var(--forest-2); }
+.q-opt.wrong { background: var(--ember); color: var(--paper); border-color: var(--ember-2); }
+.q-opt:disabled { cursor: default; }
+.quiz-foot {
+  display: flex; gap: 12px; align-items: center;
+  margin-top: 22px;
+}
+.quiz-foot .progress { flex: 1; margin: 0; }
+.quiz-result {
+  text-align: center; padding: 20px 0;
+}
+.quiz-result .big {
+  font-family: 'Fraunces', serif;
+  font-size: 4rem; font-weight: 900;
+  color: var(--ember);
+  line-height: 1;
+  margin-bottom: 8px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* helper checklist */
+.helper-step {
+  display: flex; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1.5px dashed var(--border-2);
+  align-items: flex-start;
+}
+.helper-step:last-child { border: 0; }
+.helper-step .n {
+  width: 36px; height: 36px;
+  background: var(--ember); color: var(--paper);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: .9rem;
+  flex: none;
+  box-shadow: var(--sh-1);
+}
+.helper-step .txt b {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 3px;
+}
+.helper-step .txt span { color: var(--ink-2); font-size: .88rem; }
+.helper-step .chk {
+  margin-left: auto;
+  width: 22px; height: 22px;
+  accent-color: var(--ember);
+  cursor: pointer;
+  flex: none;
+  margin-top: 7px;
+}
+.helper-foot {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem; color: var(--ink-3);
+}
+
+/* ============================================================
+   BATTLE MAP — interactive hex board
+   ============================================================ */
+.battle-map {
+  position: relative;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: var(--cut-mid);
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+}
+.battle-map::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--paper-grain);
+  opacity: .3; pointer-events: none;
+}
+.hex-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+.hex {
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  font-size: .7rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  border: 1.5px solid var(--border-2);
+  background: var(--paper);
+  color: var(--ink-3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+}
+.hex .suit { font-size: 1.1rem; }
+.hex.mouse { background: color-mix(in srgb, var(--forest) 12%, var(--paper)); }
+.hex.rabbit { background: color-mix(in srgb, var(--gold) 12%, var(--paper)); }
+.hex.fox { background: color-mix(in srgb, var(--ember) 10%, var(--paper)); }
+.hex.ruin::after {
+  content: "🏚"; position: absolute; bottom: 2px; right: 4px; font-size: .8rem;
+}
+.hex:hover { transform: scale(1.08); z-index: 2; box-shadow: 0 0 0 3px var(--ember); }
+.hex.has-cat { box-shadow: inset 0 0 0 3px var(--ember); }
+.hex.has-eyrie { box-shadow: inset 0 0 0 3px var(--forest); }
+.hex.has-alliance { box-shadow: inset 0 0 0 3px var(--gold); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 60px 28px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-top: 60px;
+}
+footer h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  font-style: italic;
+  margin-bottom: 18px;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+footer h3 em { color: var(--ember); font-style: italic; }
+footer .disc {
+  max-width: 620px; margin: 0 auto;
+  font-size: .85rem;
+  color: var(--ink-4);
+  line-height: 1.6;
+}
+footer .meta {
+  display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+  margin: 24px 0 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-stagger > * {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal-stagger.in > * { opacity: 1; transform: none; }
+.reveal-stagger.in > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.in > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger.in > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger.in > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger.in > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger.in > *:nth-child(6) { transition-delay: 400ms; }
+.reveal-stagger.in > *:nth-child(7) { transition-delay: 480ms; }
+.reveal-stagger.in > *:nth-child(8) { transition-delay: 560ms; }
+.reveal-stagger.in > *:nth-child(9) { transition-delay: 640ms; }
+.reveal-stagger.in > *:nth-child(10) { transition-delay: 720ms; }
+
+/* ============================================================
+   DICE ROLLER
+   ============================================================ */
+.dice {
+  width: 90px; height: 90px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  display: grid; place-items: center;
+  font-family: 'Fraunces', serif;
+  font-size: 3rem; font-weight: 900;
+  color: var(--ember);
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: all .2s;
+  margin: 0 auto;
+}
+.dice.rolling { animation: diceShake .3s ease-in-out 4; }
+@keyframes diceShake {
+  0%{transform:rotate(0)}
+  25%{transform:rotate(-15deg) translateX(-3px)}
+  50%{transform:rotate(0) translateX(3px)}
+  75%{transform:rotate(15deg) translateX(-2px)}
+  100%{transform:rotate(0)}
+}
+.dice-result {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.2rem; font-weight: 700;
+  text-align: center; margin-top: 14px;
+}
+.dice-result .atk { color: var(--ember); }
+.dice-result .def { color: var(--forest); }
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+.achievement {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  opacity: .5; filter: grayscale(.5);
+  transition: all .3s;
+}
+.achievement.unlocked { opacity: 1; filter: none; background: var(--card); border-color: var(--ember); }
+.achievement .aic {
+  width: 36px; height: 36px;
+  background: var(--ember); color: var(--paper);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 1.1rem;
+  flex: none;
+}
+.achievement .atxt b { display: block; font-size: .92rem; }
+.achievement .atxt span { font-size: .78rem; color: var(--ink-3); }
+
+/* ============================================================
+   EASTER EGG KONAMI
+   ============================================================ */
+.konami-banner {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: var(--ember);
+  color: var(--paper);
+  padding: 30px 50px;
+  border-radius: var(--cut-mid);
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem; font-weight: 900;
+  font-style: italic;
+  z-index: 300;
+  transition: transform .5s cubic-bezier(.16,1,.3,1);
+  box-shadow: 12px 12px 0 var(--ink);
+  pointer-events: none;
+}
+.konami-banner.show { transform: translate(-50%, -50%) scale(1); }
+
+/* ============================================================
+   PROSE
+   ============================================================ */
+.prose { max-width: 720px; }
+.prose p { color: var(--ink-2); margin-bottom: 14px; font-size: 1rem; line-height: 1.7; }
+.prose b { color: var(--ink); font-weight: 700; }
+.prose ul { color: var(--ink-2); padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
+
+/* ============================================================
+   STAT GRID (overview)
+   ============================================================ */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin: 30px 0;
+}
+@media (max-width: 800px) { .overview-grid { grid-template-columns: 1fr 1fr; } }
+.overview-stat {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--cut-soft);
+  padding: 18px 20px;
+  box-shadow: var(--sh-1);
+}
+.overview-stat .l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+}
+.overview-stat .n {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--ember);
+  letter-spacing: -.01em;
+}
+
+/* ============================================================
+   PROGRESS BAR (turn helper)
+   ============================================================ */
+#turnProgress {
+  height: 12px; background: var(--paper-2);
+  border-radius: 100px; overflow: hidden;
+  margin: 20px 0;
+  border: 1.5px solid var(--border);
+}
+#turnProgress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--forest), var(--gold));
+  width: 0;
+  transition: width .3s ease;
+  border-radius: 100px;
+}
+
+/* responsive */
+@media (max-width: 640px) {
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .topbar nav a { font-size: .72rem; padding: 4px 8px; }
+  .topbar .brand { font-size: .95rem; }
+  .btn { padding: 13px 20px; font-size: .88rem; box-shadow: 3px 3px 0 var(--ink); }
+  .btn:hover { box-shadow: 4px 4px 0 var(--ink); }
+  .hero h1 { font-size: 2.8rem; }
+  .marquee-track { font-size: 1.4rem; }
+  .modal-head { flex-direction: column; gap: 14px; }
+  .modal-art { width: 80px; height: 80px; }
+  .modal-head h3 { font-size: 1.6rem; }
 }
 </style>
 </head>
 <body lang="en">
 
-<!-- ===== TOP BAR ===== -->
+<!-- Floating custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Particle layer (floating leaves) -->
+<canvas id="particles"></canvas>
+
+<!-- Konami easter egg -->
+<div class="konami-banner" id="konami">🦊 <span data-i="kWin">You've awakened the woodland.</span></div>
+
+<!-- Topbar with brand + nav + theme/lang -->
 <header class="topbar">
   <div class="brand">
-    <div class="logo">⚔️</div>
-    <div>
-      <span class="tag" data-i="brandTag">Woodland Guide</span>
-      <span data-i="brand">Root Academy</span>
-    </div>
+    <div class="leaf">⚔</div>
+    <span data-i="brand">Root Manual</span>
   </div>
-  <div class="toolbar">
+  <nav>
+    <a href="#overview" data-i="nav1">Overview</a>
+    <a href="#howto" data-i="nav2">How to Play</a>
+    <a href="#factions" data-i="nav3">Factions</a>
+    <a href="#strategy" data-i="nav4">Strategy</a>
+    <a href="#quirks" data-i="nav5">Quirks</a>
+    <a href="#expansions" data-i="nav6">Expansions</a>
+    <a href="#map" data-i="nav7">Battle Map</a>
+    <a href="#glossary" data-i="nav8">Glossary</a>
+    <a href="#tools" data-i="nav9">Tools</a>
+  </nav>
+  <div class="tools">
     <div class="langswitch" role="group" aria-label="Language">
       <button id="lang-en" class="active" data-lang="en">EN</button>
       <button id="lang-fa" data-lang="fa">فا</button>
     </div>
-    <button class="iconbtn" id="themeBtn" title="Toggle theme" aria-haspopup="false">🌙</button>
+    <div class="themeswitch" role="group" aria-label="Theme">
+      <button id="theme-light" title="Light">☀</button>
+      <button id="theme-dark" class="active" title="Dark">🌙</button>
+    </div>
   </div>
 </header>
-<nav aria-label="Sections">
-  <ul>
-    <li><a href="#overview" data-i="navOverview">Overview</a></li>
-    <li><a href="#howto" data-i="navHow">How to Play</a></li>
-    <li><a href="#mechanics" data-i="navMech">Core Mechanics</a></li>
-    <li><a href="#factions" data-i="navFactions">Factions</a></li>
-    <li><a href="#strategy" data-i="navStrat">Strategies</a></li>
-    <li><a href="#quirks" data-i="navQuirks">Quirks &amp; Rules</a></li>
-    <li><a href="#expansions" data-i="navExp">Expansions</a></li>
-    <li><a href="#glossary" data-i="navGloss">Glossary</a></li>
-    <li><a href="#tools" data-i="navTools">Tools</a></li>
-  </ul>
-</nav>
 
 <main>
 
-<!-- ===== HERO / OVERVIEW ===== -->
-<section id="overview">
-  <div class="hero">
-    <div class="eyebrow" data-i="heroEyebrow">The Definitive Fan Teaching Guide</div>
-    <h1 data-i="heroTitle">Learn <em>ROOT</em>, the Woodland Game of Might &amp; Right</h1>
-    <p class="sub" data-i="heroSub">An asymmetric wargame where very different factions fight for control of the woodland — and win in very different ways. This academy teaches you everything: the rules, the quirks, the strategies, and the weird corner cases.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#howto" data-i="heroCta1">▶ How to Play</a>
-      <a class="btn ghost" href="#factions" data-i="heroCta2">Explore Factions</a>
-      <a class="btn ghost" href="#tools" data-i="heroCta3">🎯 Interactive Tools</a>
+<!-- ============================================================
+     HERO — papercut woodland scene
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-eyebrow" data-i="hEy">An Asymmetric Woodland Wargame</div>
+    <h1>
+      <span class="word">Learn</span>
+      <em class="word">Root</em><span class="word">,</span><br>
+      <span class="word">the</span>
+      <span class="word">game</span>
+      <span class="word">of</span>
+      <em class="word">might</em>
+      <span class="word">&amp;</span>
+      <em class="word">right</em><span class="word">.</span>
+    </h1>
+    <p class="hero-sub" data-i="hSub">A fan-made papercut manual for the woodland wargame by Cole Wehrle. Every rule, every faction, every quirk — and the strategies that win tables.</p>
+    <div class="hero-ctas">
+      <a class="btn primary" href="#howto"><span data-i="hCta1">▶ How to Play</span></a>
+      <a class="btn ghost" href="#factions"><span data-i="hCta2">★ The Factions</span></a>
+      <a class="btn ghost" href="#tools"><span data-i="hCta3">🎯 Tools</span></a>
     </div>
-    <div class="stat-strip">
-      <div class="stat"><div class="n">2–4</div><div class="l" data-i="statPlayers">Players</div></div>
-      <div class="stat"><div class="n">60–90</div><div class="l" data-i="statTime">Minutes</div></div>
-      <div class="stat"><div class="n">30</div><div class="l" data-i="statVp">Victory Points</div></div>
-      <div class="stat"><div class="n">12+</div><div class="l" data-i="statFactions">Factions</div></div>
-      <div class="stat"><div class="n">2018</div><div class="l" data-i="statYear">Released</div></div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n">10+</div><div class="l" data-i="stat1">Factions</div></div>
+      <div class="hero-stat"><div class="n">30</div><div class="l" data-i="stat2">Victory Points</div></div>
+      <div class="hero-stat"><div class="n">2–6</div><div class="l" data-i="stat3">Players</div></div>
+      <div class="hero-stat"><div class="n">4</div><div class="l" data-i="stat4">Expansions</div></div>
     </div>
   </div>
-
-  <div class="sec-head">
-    <div class="sec-eyebrow" data-i="ovEyebrow">The Big Picture</div>
-    <h2 data-i="ovTitle">What is ROOT? What Makes It Special?</h2>
-    <div class="prose"><p data-i="ovSub">ROOT (by Cole Wehrle, published by Leder Games) belongs to a genre called the “asymmetric” wargame: every player plays by a completely different rulebook. Imagine four games happening at once on one board — they only collide when pieces meet.</p></div>
-  </div>
-
-  <div class="grid g2">
-    <div class="card">
-      <div class="prose">
-        <p data-i="ovP1"><b>The premise.</b> The woodland is a shared map of clearings linked by paths, split into suits (fox, rabbit, mouse) and ruled by whoever has the most warriors + buildings there. Four factions are locked in a messy, political war of “might and right”:</p>
-        <ul data-i="ovList1"><li><b>The Marquise de Cat</b> — the industrial occupier.</li><li><b>The Eyrie Dynasties</b> — the proud, decaying bird empire.</li><li><b>The Woodland Alliance</b> — a grassroots rebel movement.</li><li><b>The Vagabond</b> — a lone wandering trash panda.</li></ul>
-        <p data-i="ovP2"><b>Why it's brilliant.</b> Everyone chases victory points, but no two factions score the same way — and defeating the current leader usually also empowers another player. It's a ruthless game of “the enemy of my enemy,” where table politics and reading the clock matter as much as tactics.</p>
-      </div>
+  <div class="hero-scene">
+    <div class="hero-tag" data-i="hTag">Volume I</div>
+    <div class="papercut-stage">
+      <!-- Layer 1: distant hills -->
+      <svg class="papercut-layer layer-1" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="grain1" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+            <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"/>
+          </filter>
+        </defs>
+        <path d="M0 380 Q150 280 300 340 T600 320 L600 600 L0 600 Z" fill="var(--forest-2)" filter="url(#grain1)"/>
+        <path d="M0 420 Q120 360 260 380 T600 380 L600 600 L0 600 Z" fill="var(--forest)" filter="url(#grain1)"/>
+      </svg>
+      <!-- Layer 2: trees and clearing -->
+      <svg class="papercut-layer layer-2" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- trees -->
+        <g>
+          <ellipse cx="80" cy="380" rx="55" ry="70" fill="var(--forest-2)"/>
+          <rect x="76" y="430" width="8" height="35" fill="var(--ink-3)"/>
+          <ellipse cx="160" cy="350" rx="48" ry="62" fill="var(--forest)"/>
+          <rect x="156" y="395" width="8" height="35" fill="var(--ink-3)"/>
+          <ellipse cx="450" cy="370" rx="60" ry="75" fill="var(--forest-2)"/>
+          <rect x="446" y="425" width="8" height="35" fill="var(--ink-3)"/>
+          <ellipse cx="540" cy="395" rx="50" ry="62" fill="var(--forest)"/>
+          <rect x="536" y="440" width="8" height="35" fill="var(--ink-3)"/>
+        </g>
+        <!-- big tree center-left -->
+        <g>
+          <ellipse cx="220" cy="270" rx="80" ry="95" fill="var(--forest)"/>
+          <ellipse cx="220" cy="260" rx="50" ry="55" fill="var(--forest-2)" opacity="0.6"/>
+          <rect x="214" y="345" width="14" height="50" fill="var(--ink-3)"/>
+        </g>
+        <!-- ground -->
+        <path d="M0 480 Q300 460 600 490 L600 600 L0 600 Z" fill="var(--paper-3)"/>
+      </svg>
+      <!-- Layer 3: cat & roost & rabbit & paper texture -->
+      <svg class="papercut-layer layer-3" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Roost (eyrie castle) -->
+        <g transform="translate(380,330)">
+          <polygon points="0,0 30,-50 60,0" fill="var(--ember)" stroke="var(--ink-2)" stroke-width="2"/>
+          <rect x="5" y="0" width="50" height="50" fill="var(--ember-2)" stroke="var(--ink-2)" stroke-width="2"/>
+          <rect x="20" y="15" width="20" height="20" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1.5"/>
+          <rect x="14" y="-20" width="6" height="20" fill="var(--ember)"/>
+          <rect x="40" y="-20" width="6" height="20" fill="var(--ember)"/>
+        </g>
+        <!-- Cat (marquise) sitting -->
+        <g transform="translate(170,440)">
+          <ellipse cx="0" cy="20" rx="32" ry="14" fill="var(--ink-2)"/>
+          <path d="M-25 5 Q-30 -15 -10 -20 L-5 -8 L0 -22 L5 -8 L10 -20 Q30 -15 25 5 Z" fill="var(--ink-2)"/>
+          <circle cx="-8" cy="-8" r="2" fill="var(--paper)"/>
+          <circle cx="8" cy="-8" r="2" fill="var(--paper)"/>
+          <path d="M-15 0 L-8 5 L-15 10" stroke="var(--paper)" stroke-width="1.5" fill="none"/>
+          <path d="M15 0 L8 5 L15 10" stroke="var(--paper)" stroke-width="1.5" fill="none"/>
+          <path d="M-2 3 L0 8 L2 3" fill="var(--ember)"/>
+        </g>
+        <!-- Sawmill building -->
+        <g transform="translate(290,460)">
+          <polygon points="0,0 30,-25 60,0" fill="var(--ember-2)"/>
+          <rect x="0" y="0" width="60" height="35" fill="var(--ink-2)"/>
+          <rect x="10" y="10" width="15" height="25" fill="var(--paper)"/>
+          <circle cx="45" cy="22" r="8" fill="var(--gold)" stroke="var(--ink-2)" stroke-width="1.5"/>
+          <circle cx="45" cy="22" r="2" fill="var(--ink-2)"/>
+          <line x1="45" y1="22" x2="50" y2="15" stroke="var(--ink-2)" stroke-width="1.5"/>
+        </g>
+        <!-- Bird flying -->
+        <g>
+          <path d="M380 110 Q390 100 400 110 Q410 100 420 110" stroke="var(--ink-2)" stroke-width="2.5" fill="none"/>
+          <path d="M410 140 Q418 132 426 140 Q434 132 442 140" stroke="var(--ink-2)" stroke-width="2" fill="none" opacity="0.6"/>
+        </g>
+        <!-- fallen leaves -->
+        <circle cx="100" cy="540" r="6" fill="var(--ember)"/>
+        <circle cx="510" cy="555" r="5" fill="var(--gold)"/>
+        <circle cx="250" cy="555" r="4" fill="var(--ember-2)"/>
+      </svg>
     </div>
-    <div class="card">
-      <div class="prose">
-        <p data-i="ovP3"><b>The golden rule of ROOT teaching:</b> don't memorize every rule for every faction. Learn the <i>shared skeleton</i> (turn phases, battle, move, rule, victory) + your own faction's one page. An instructor teaches the universal rules first, then hands everyone their own “sheet.”</p>
-      </div>
-    </div>
-    <div class="card"><h3 data-i="ovCard1T">Who is ROOT for?</h3><p data-i="ovCard1D">ROOT is NOT a light game, but it also isn't brutally heavy. It's the perfect “step up” for people who've played a few medium games. Each faction is simple alone; the complexity comes from them colliding. Great for 3–4 players.</p></div>
-    <div class="card"><h3 data-i="ovCard2T">The vibe</h3><p data-i="ovCard2D">Whimsical woodland storybox on the surface (cute anthropomorphic critters), but underneath a tense, mean, negotiation-heavy war game. Cute art hides real knife-fights.</p></div>
-    <div class="card"><h3 data-i="ovCard3T">Why it stays fresh</h3><p data-i="ovCard3D">The board changes every game: starting factions, which clearings they occupy, which cards come out. Four expansions add 8 more factions, so no two games ever feel the same.</p></div>
-    <div class="card"><h3 data-i="ovCard4T">Recommended player counts</h3><p data-i="ovCard4D"><b>4 players</b> = smoothest (Marquise + Eyrie + Alliance + Vagabond). <b>3 players</b> = tighter, more brutal. <b>2 players</b> = use Clockwork/Hirelings. <b>5–6</b> = possible with expansions but chaotic.</p></div>
   </div>
 </section>
 
-<!-- ===== HOW TO PLAY ===== -->
-<section id="howto">
+<!-- Marquee strip -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      <em>Asymmetric</em> <span class="star">★</span>
+      <em>Cunning</em> <span class="star">★</span>
+      <em>Political</em> <span class="star">★</span>
+      <em>Cute but mean</em> <span class="star">★</span>
+      <em>Easy to learn, brutal to master</em> <span class="star">★</span>
+      <em>One woodland, ten factions, one winner</em> <span class="star">★</span>
+    </span>
+    <span>
+      <em>Asymmetric</em> <span class="star">★</span>
+      <em>Cunning</em> <span class="star">★</span>
+      <em>Political</em> <span class="star">★</span>
+      <em>Cute but mean</em> <span class="star">★</span>
+      <em>Easy to learn, brutal to master</em> <span class="star">★</span>
+      <em>One woodland, ten factions, one winner</em> <span class="star">★</span>
+    </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     OVERVIEW
+     ============================================================ -->
+<section id="overview" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="htEyebrow">The Turn Clock</div>
-    <h2 data-i="htTitle">How a Turn Works</h2>
-    <p data-i="htSub">Every faction — no matter how different — runs on the same skeleton: three phases per turn, then the next player goes clockwise. The differences live INSIDE these phases.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="ovEy">Volume I · The Big Picture</div>
+      <h2 data-i="ovT">A woodland war where <em>no two players play the same game.</em></h2>
+    </div>
+    <div class="right" data-i="ovR">ROOT belongs to a tiny genre: the <b>asymmetric wargame</b>. Four (or more) factions sit at one table, each with their own engine, win condition, and rulebook. They only collide when pieces meet.</div>
   </div>
 
-  <div class="phase-flow">
-    <div class="phase"><div class="ph-ic">🌅</div><h4 data-i="ph1t">Birdsong</h4><div class="en" data-i="ph1en">Phase 1</div><p data-i="ph1d">The “engine” phase. Factions fuel up here: the Cats gain wood, the Eyrie add to their Decree, the Alliance spread sympathy, the Vagabond refresh items.</p></div>
-    <div class="phase"><div class="ph-ic">☀️</div><h4 data-i="ph2t">Daylight</h4><div class="en" data-i="ph2en">Phase 2</div><p data-i="ph2d">The main action phase — where you score and scheme. Craft cards, move warriors, build, recruit, battle. Everything that changes the board happens here.</p></div>
-    <div class="phase"><div class="ph-ic">🌙</div><h4 data-i="ph3t">Evening</h4><div class="en" data-i="ph3en">Phase 3</div><p data-i="ph3d">Cleanup &amp; growth. Score points (many factions), draw cards up to hand limit, and prepare for next turn. Then pass to the next player.</p></div>
+  <div class="overview-grid">
+    <div class="overview-stat" style="grid-column: span 3">
+      <div class="l" data-i="ovL1">Designed by</div>
+      <div class="n" style="font-size:1.4rem" data-i="ovL1v">Cole Wehrle · Leder Games · Illustrated by Kyle Ferrin</div>
+    </div>
+    <div class="overview-stat">
+      <div class="l" data-i="ovL2">Players</div>
+      <div class="n">2–4 (6+ w/ Hirelings)</div>
+    </div>
+    <div class="overview-stat">
+      <div class="l" data-i="ovL3">Time</div>
+      <div class="n">60–90 min</div>
+    </div>
+    <div class="overview-stat">
+      <div class="l" data-i="ovL4">Ages</div>
+      <div class="n">10+</div>
+    </div>
   </div>
 
-  <div style="margin-top:30px" class="grid g2">
+  <div class="prose">
+    <p data-i="ovP1">The woodland is a shared map of clearings linked by paths, each with a suit (mouse, rabbit, fox) and slots for buildings. The player with the most warriors + buildings in a clearing <b>rules</b> it — and that's where battles, crafting, and dominance live. Four (or more) factions are locked in a messy political war of "might and right."</p>
+    <p data-i="ovP2">Everyone chases victory points, but no two factions score the same way — and defeating the current leader usually empowers someone else. The winner is whoever times a finishing push when no one else can stop them. It's a ruthless game of "the enemy of my enemy," where table politics and reading the clock matter as much as tactics.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW TO PLAY — turn phases
+     ============================================================ -->
+<section id="howto" class="reveal">
+  <div class="sec-head">
+    <div class="left">
+      <div class="sec-eyebrow" data-i="htEy">Chapter 1</div>
+      <h2 data-i="htT">How a turn <em>actually</em> works.</h2>
+    </div>
+    <div class="right" data-i="htR">Every faction — no matter how different — runs on the same skeleton: three phases per turn. The differences live <b>inside</b> these phases.</div>
+  </div>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="pnum" data-i="ph1n">Phase 1</div>
+      <h4>🌅 <span data-i="ph1t">Birdsong</span></h4>
+      <div class="py" data-i="ph1py">BIR-DSONG</div>
+      <p data-i="ph1d">The engine phase. Factions fuel up: Cats gain wood, Eyrie add to their Decree, Alliance spread sympathy, Vagabond refresh items.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="phase">
+      <div class="pnum" data-i="ph2n">Phase 2</div>
+      <h4>☀️ <span data-i="ph2t">Daylight</span></h4>
+      <div class="py" data-i="ph2py">DAY-LITE</div>
+      <p data-i="ph2d">The main action phase. Craft, move, build, recruit, battle. Everything that changes the board happens here.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="phase">
+      <div class="pnum" data-i="ph3n">Phase 3</div>
+      <h4>🌙 <span data-i="ph3t">Evening</span></h4>
+      <div class="py" data-i="ph3py">EEV-NING</div>
+      <p data-i="ph3d">Cleanup & growth. Score points (many factions), draw cards to hand limit, and prepare for next turn.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:40px">
     <div class="card">
-      <h3 data-i="htWinT">☑️ How you WIN</h3>
-      <div class="prose"><p data-i="htWinD">Two ways. (1) <b>Race to 30 victory points</b> — the moment any player hits 30, they instantly win. (2) <b>Dominance cards</b>: four special cards, one per suit. From 10+ VP, a player may activate a dominance card to switch their private goal to “control 3 clearings of this suit.” Achieve it at the start of your Daylight and you win even without 30 points. (2P games remove dominance cards.)</p></div>
+      <h3>🏆 <span data-i="htW1">How you WIN</span></h3>
+      <p data-i="htW1d">Two ways. <b>(1) Race to 30 victory points</b> — the moment any player hits 30, they instantly win. <b>(2) Dominance cards</b>: four special cards, one per suit. From 10+ VP, a player may activate a dominance card to switch their private goal to "control 3 clearings of this suit." Achieve it at the start of your Daylight and you win even without 30 points. <i>(2P games remove dominance cards.)</i></p>
     </div>
     <div class="card">
-      <h3 data-i="htSetupT">🛠️ Game setup in one breath</h3>
-      <div class="steps">
-        <div class="step-item"><div class="step-num">1</div><div><h4 data-i="su1t">Assign factions &amp; order</h4><p data-i="su1d">Pick who plays what, then set starting player + seating. Standard 4P: Marquise, then Eyrie, then Alliance, then Vagabond.</p></div></div>
-        <div class="step-item"><div class="step-num">2</div><div><h4 data-i="su2t">Score markers at 0</h4><p data-i="su2d">Everyone starts at zero on the 30-track.</p></div></div>
-        <div class="step-item"><div class="step-num">3</div><div><h4 data-i="su3t">Draw hands</h4><p data-i="su3d">Shuffle the deck (only 2P: remove the 4 dominance cards). Each player draws 3 cards.</p></div></div>
-        <div class="step-item"><div class="step-num">4</div><div><h4 data-i="su4t">Place ruins</h4><p data-i="su4d">Four clearings marked “R” get a ruin token (only the Vagabond can loot them).</p></div></div>
-        <div class="step-item"><div class="step-num">5</div><div><h4 data-i="su5t">Faction setup</h4><p data-i="su5d">In order, each player follows their own board's setup — the Cats claim the center, the Eyrie build roosts, the Alliance place sympathy, the Vagabond starts in a forest.</p></div></div>
-        <div class="step-item"><div class="step-num">6</div><div><h4 data-i="su6t">Leave the deck “forest” side up</h4><p data-i="su6d">For the first game the deck sits face down with the forest side up. The deck is a shared resource, not individual.</p></div></div>
-      </div>
+      <h3>📜 <span data-i="htW2">The Golden Rules</span></h3>
+      <p data-i="htW2d"><b>Card text &gt; rules reference.</b> "Cannot" is absolute. Agreements between players are non-binding. The current-turn player resolves simultaneous effects. Hand counts are public. Cards stay face-up. Discard pile is searchable.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== CORE MECHANICS ===== -->
-<section id="mechanics">
+<!-- ============================================================
+     CORE MECHANICS
+     ============================================================ -->
+<section id="mechanics" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="cmEyebrow">The Shared Skeleton</div>
-    <h2 data-i="cmTitle">Core Mechanics Everyone Uses</h2>
-    <p data-i="cmSub">These rules apply to every faction. Master them and 80% of the game clicks.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="cmEy">Chapter 2</div>
+      <h2 data-i="cmT">The <em>shared skeleton</em><br>every faction uses.</h2>
+    </div>
+    <div class="right" data-i="cmR">Master these rules and 80% of the game clicks. The other 20% is your faction's quirk sheet.</div>
   </div>
-  <div class="grid g3">
-    <div class="card"><h3>🃏 <span data-i="cm1t">Cards &amp; Suits</span></h3><p data-i="cm1d">Every card has a <b>suit</b>: fox, rabbit, mouse, or bird. <b>Birds are wild</b>. Cards have a <b>crafting cost</b>; match it with crafting pieces of that suit to craft items &amp; effects. Special cards: 5 <b>Ambush</b> and 4 <b>Dominance</b>.</p></div>
-    <div class="card"><h3>🏛️ <span data-i="cm2t">Rule (Control)</span></h3><p data-i="cm2d">The <b>ruler</b> of a clearing is the player with the most warriors + buildings there. Tokens and the Vagabond pawn don't count. Ties → nobody rules. Rule matters for move, craft, build, and several faction powers.</p></div>
-    <div class="card"><h3>🦶 <span data-i="cm3t">Move</span></h3><p data-i="cm3d">Move any warriors to an adjacent clearing. You must <b>rule the origin, destination, or both</b>. No movement limits — a piece can move multiple times in one turn.</p></div>
-    <div class="card"><h3>⚔️ <span data-i="cm4t">Battle</span></h3><p data-i="cm4d">Be in a clearing you rule with warriors and an enemy. Roll two dice: <b>attacker takes the higher roll, defender the lower</b>. Defender may play an <b>Ambush</b> first for 2 free hits. Score <b>1 VP per enemy building/token</b> removed.</p></div>
-    <div class="card"><h3>🛠️ <span data-i="cm5t">Craft</span></h3><p data-i="cm5d">Spend matching cards to activate <b>crafting pieces</b> (workshops, roosts, gardens...) in clearings. Gains <b>items</b> (boots, swords, hammers, torches...) or <b>persistent effects</b>, and scores VP.</p></div>
-    <div class="card"><h3>🏆 <span data-i="cm6t">Scoring &amp; VP</span></h3><p data-i="cm6d">Everyone gets 1 VP for removing an enemy building/token and VP from crafting. On top, <b>each faction has its own unique scoring engine</b>. Learn YOUR engine; track the race.</p></div>
-    <div class="card"><h3>🗣️ <span data-i="cm7t">Negotiation</span></h3><p data-i="cm7d">Talk is free and <b>non-binding</b>. You can threaten, promise, and ally informally — but almost nothing is enforced (only the Vagabond's formal Coalition). Deal-making is a core skill.</p></div>
-    <div class="card"><h3>🕊️ <span data-i="cm8t">Bird cards are wild</span></h3><p data-i="cm8d">Whenever a rule asks for cards “of a suit,” a bird can stand in for fox, rabbit, or mouse. Birds are the most flexible, fought-over cards in the deck.</p></div>
-    <div class="card"><h3>🧩 <span data-i="cm9t">The pieces</span></h3><p data-i="cm9d">Limited pieces per faction. <b>Warriors</b> = battle strength; <b>Buildings</b> = permanent, score &amp; act; <b>Tokens</b> = one-shot or fragile. Removed pieces return to your supply. Run out of warriors? You can't field more.</p></div>
+
+  <div class="grid g3 reveal-stagger">
+    <div class="card"><h3>🃏 <span data-i="cm1t">Cards &amp; Suits</span></h3><p data-i="cm1d">Every card has a <b>suit</b>: fox 🦊, rabbit 🐇, mouse 🐭, or bird 🐦. Birds are <b>wild</b>. Cards have a crafting cost; match it with crafting pieces in clearings of that suit to gain items &amp; effects. Special cards: 5 <b>Ambush</b> and 4 <b>Dominance</b>.</p></div>
+    <div class="card"><h3>🏛️ <span data-i="cm2t">Rule (Control)</span></h3><p data-i="cm2d">The <b>ruler</b> of a clearing is the player with the most warriors + buildings there. Tokens and the Vagabond pawn don't count. <b>Ties → nobody rules.</b> This shuts down moves, crafts, and builds. Veterans tie up enemy clearings to "deny rule."</p></div>
+    <div class="card"><h3>🦶 <span data-i="cm3t">Move</span></h3><p data-i="cm3d">Move any warriors to an adjacent clearing. You must <b>rule the origin, destination, or both.</b> No movement limits — a piece can move multiple times in one turn. Rivers are paths only for the Riverfolk Company.</p></div>
+    <div class="card"><h3>⚔️ <span data-i="cm4t">Battle</span></h3><p data-i="cm4d">Choose a clearing where you have warriors and an enemy. Roll the two custom dice: <b>attacker takes the higher roll, defender the lower.</b> Defender may play an Ambush first for 2 free hits. Score <b>1 VP per enemy building or token removed</b> (never warriors).</p></div>
+    <div class="card"><h3>🛠️ <span data-i="cm5t">Craft</span></h3><p data-i="cm5d">Spend matching cards to activate <b>crafting pieces</b> (workshops, roosts, gardens) in clearings. Gains <b>items</b> (boots, swords, hammers, torches) or <b>persistent effects</b>, plus the card's VP.</p></div>
+    <div class="card"><h3>🏆 <span data-i="cm6t">Scoring &amp; VP</span></h3><p data-i="cm6d">Everyone gets 1 VP for removing an enemy building/token and VP from crafting. On top, <b>each faction has its own unique scoring engine</b>. Learn YOUR engine; track the race; time the push.</p></div>
+    <div class="card"><h3>🕊️ <span data-i="cm7t">Birds are wild</span></h3><p data-i="cm7d">Whenever a rule asks for cards "of a suit," a bird stands in. Birds are the most flexible, fought-over cards in the deck — often the trigger of Eyrie turmoil.</p></div>
+    <div class="card"><h3>🤝 <span data-i="cm8t">Negotiation</span></h3><p data-i="cm8d">Talk is free and <b>non-binding.</b> Threaten, promise, ally informally — but almost nothing is enforced (only the Vagabond's formal Coalition). Deal-making is a core skill.</p></div>
+    <div class="card"><h3>🧩 <span data-i="cm9t">Pieces</span></h3><p data-i="cm9d">Limited pieces per faction. <b>Warriors</b> = battle strength; <b>Buildings</b> = permanent, score &amp; act; <b>Tokens</b> = one-shot or fragile. Removed pieces return to your supply. Run out of warriors, you can't field more.</p></div>
   </div>
-  <div class="tip" style="margin-top:24px"><span style="font-size:1.4rem">💡</span><span data-i="cmTip">Remember the quirky scoring quirk: you only score <b>1</b> VP for removing an enemy building or token — never for removing warriors. That makes warriors cheap to lose but painful to lack.</span></div>
 </section>
 
-<!-- ===== FACTIONS ===== -->
-<section id="factions">
+<!-- ============================================================
+     FACTIONS
+     ============================================================ -->
+<section id="factions" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="faEyebrow">The Cast</div>
-    <h2 data-i="faTitle">The Factions</h2>
-    <p data-i="faSub">Each faction is its own game. Tap a card to open its full teach-sheet: identity, how it scores, its loop, and its quirks.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="faEy">The Cast</div>
+      <h2 data-i="faT">Every faction is a <em>different game</em>.</h2>
+    </div>
+    <div class="right" data-i="faR">Tap any card to open its full teach-sheet: identity, how it scores, its loop, and its quirks.</div>
   </div>
+
   <div class="filters" id="factionFilters">
     <button class="chip active" data-filter="all" data-i="fAll">All</button>
     <button class="chip" data-filter="base" data-i="fBase">Base Game</button>
@@ -430,130 +1559,254 @@ body[lang="fa"] .prose ul{padding-left:0;padding-right:20px}
     <span class="mag">🔎</span>
     <input id="factionSearch" type="search" placeholder="Search factions…" data-i="fSearch">
   </div>
-  <div id="factionGrid" class="grid g3" style="margin-top:22px"></div>
 
-  <!-- MODAL -->
-  <div class="modal-backdrop" id="factionModal">
-    <div class="modal">
-      <div class="m-head">
-        <div class="m-emoji" id="mEmoji">🐱</div>
-        <div><h3 id="mTitle">Marquise de Cat</h3><div class="m-sub" id="mSub">Builder · Base Game</div></div>
-        <button class="m-close" onclick="closeModal()" aria-label="Close">&times;</button>
-      </div>
-      <div id="mBody"></div>
-      <div class="close-row"><button class="btn primary" onclick="closeModal()" data-i="mClose">Close</button></div>
-    </div>
-  </div>
+  <div id="factionGrid" class="grid g3" style="margin-top:30px"></div>
 </section>
 
-<!-- ===== STRATEGY ===== -->
-<section id="strategy">
+
+<!-- ============================================================
+     STRATEGY
+     ============================================================ -->
+<section id="strategy" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="stEyebrow">Winning the War</div>
-    <h2 data-i="stTitle">Strategy Guide</h2>
-    <p data-i="stSub">The meta-principles first, then faction-by-faction advice. Tap to expand each.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="stEy">Chapter 3</div>
+      <h2 data-i="stT">Win the <em>meta-game</em>,<br>not just the board.</h2>
+    </div>
+    <div class="right" data-i="stR">Five universal rules of ROOT, then per-faction advice. The meta-principles first; the specifics second.</div>
   </div>
-  <div class="card" style="margin-bottom:22px">
-    <h3 data-i="stGlobalT">🌍 The 5 Universal Rules of ROOT</h3>
-    <div class="prose" style="margin-top:8px"><ul data-i="stGlobalL"><li><b>Keep the leader honest.</b> If someone runs away while everyone squabbles, they win.</li></ul></div>
+
+  <div class="card" style="background: var(--paper-2); margin-bottom: 24px">
+    <h3>🌍 <span data-i="stU">The 5 Universal Rules of ROOT</span></h3>
+    <ul style="list-style:none; padding:0; margin-top:14px; display:grid; gap:10px" data-i="stUL">
+      <li>① <b>Keep the leader honest.</b> If someone runs away while everyone squabbles, they win.</li>
+      <li>② <b>Understand each faction's clock.</b> Some (Cats, Eyrie, Hundreds) explode early; others (Alliance, Lizard, Keepers) ramp late.</li>
+      <li>③ <b>Negotiate, but trust nothing.</b> Offer help, ask for help, promise — but remember it's all non-binding.</li>
+      <li>④ <b>Don't fight wars you can't win.</b> Removing warriors scores nothing. Attack where removing buildings/tokens scores or breaks an engine.</li>
+      <li>⑤ <b>Protect your engine, then your points.</b> Early: build your scoring engine and defend its key pieces. Late: calculate exact VP and force the ending.</li>
+    </ul>
   </div>
+
   <div id="stratAccordion"></div>
 </section>
 
-<!-- ===== QUIRKS ===== -->
-<section id="quirks">
+<!-- ============================================================
+     QUIRKS
+     ============================================================ -->
+<section id="quirks" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="quEyebrow">Rules Gremlins</div>
-    <h2 data-i="quTitle">Quirks, Weird Rules &amp; Timing Traps</h2>
-    <p data-i="quSub">The corner cases that trip up every new player (and some veterans). The “oh, THAT's what that rule means” moments.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="quEy">Rules Gremlins</div>
+      <h2 data-i="quT">Quirks, edge cases,<br><em>timing traps.</em></h2>
+    </div>
+    <div class="right" data-i="quR">The corner cases that trip every new player. The "oh, THAT's what that rule means" moments.</div>
   </div>
   <div id="quirksAccordion"></div>
 </section>
 
-<!-- ===== EXPANSIONS ===== -->
-<section id="expansions">
+<!-- ============================================================
+     EXPANSIONS
+     ============================================================ -->
+<section id="expansions" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="exEyebrow">Growing the Woodland</div>
-    <h2 data-i="exTitle">Expansions &amp; the Full Cast</h2>
-    <p data-i="exSub">ROOT's four expansions add more factions, Vagabonds, maps, and modes. Here's the roadmap.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="exEy">Expansions</div>
+      <h2 data-i="exT">Four boxes. <em>Infinite</em> woodland.</h2>
+    </div>
+    <div class="right" data-i="exR">Each adds two factions, a new map, and fresh dynamics. Recommended buy order follows.</div>
   </div>
-  <div class="grid g2">
-    <div class="card exp-card"><h3>🦦 <span data-i="ex1t">The Riverfolk Expansion</span></h3><p data-i="ex1d">Adds the <b>Riverfolk Company</b> (merchant otters) and the <b>Lizard Cult</b> (conversion), plus 3 new Vagabonds and the <b>Mechanical Marquise</b> automa for solo/co-op play.</p><div class="exp-meta"><span class="badge" data-i="ex1m1">+2 Factions</span><span class="badge" data-i="ex1m2">+3 Vagabonds</span><span class="badge" data-i="ex1m3">Solo Mode</span></div></div>
-    <div class="card exp-card"><h3>🕳️ <span data-i="ex2t">The Underworld Expansion</span></h3><p data-i="ex2d">Adds the <b>Underground Duchy</b> (ministerial moles) and the <b>Corvid Conspiracy</b> (bluffing magpies), plus 2 new double-sided maps (mountain &amp; lake).</p><div class="exp-meta"><span class="badge" data-i="ex2m1">+2 Factions</span><span class="badge" data-i="ex2m2">+2 Maps</span></div></div>
-    <div class="card exp-card"><h3>🐗 <span data-i="ex3t">The Marauder Expansion</span></h3><p data-i="ex3d">Adds the <b>Lord of the Hundreds</b> (boar warlord) and the <b>Keepers in Iron</b> (relic-hunting deer), more Vagabonds, and the <b>Hirelings</b> system for variable player counts.</p><div class="exp-meta"><span class="badge" data-i="ex3m1">+2 Factions</span><span class="badge" data-i="ex3m2">Hirelings</span></div></div>
-    <div class="card exp-card"><h3>🤖 <span data-i="ex4t">Clockwork &amp; Solo Play</span></h3><p data-i="ex4d"><b>Clockwork Expansion</b> lets you play solo/co-op against automa opponents. <b>Hirelings</b> (Marauder) add semi-cooperative mercenary pieces for better 2–3 player games.</p><div class="exp-meta"><span class="badge" data-i="ex4m1">Solo / Co-op</span><span class="badge" data-i="ex4m2">Variable Count</span></div></div>
+
+  <div class="grid g2 reveal-stagger">
+    <div class="card exp-card">
+      <div class="num">I</div>
+      <h3>🦦 <span data-i="ex1t">The Riverfolk Expansion</span></h3>
+      <p data-i="ex1d">Adds the <b>Riverfolk Company</b> (merchant otters who sell their services to other players) and the <b>Lizard Cult</b> (patient conversion engine), plus 3 new Vagabonds and the <b>Mechanical Marquise</b> automa for solo play.</p>
+      <div class="meta"><span data-i="ex1m1">+2 Factions</span><span data-i="ex1m2">+3 Vagabonds</span><span data-i="ex1m3">Solo Mode</span></div>
+    </div>
+    <div class="card exp-card">
+      <div class="num">II</div>
+      <h3>🕳️ <span data-i="ex2t">The Underworld Expansion</span></h3>
+      <p data-i="ex2d">Adds the <b>Underground Duchy</b> (ministerial moles who tunnel and sway) and the <b>Corvid Conspiracy</b> (face-down plot tokens, bluffing), plus 2 new double-sided maps (mountain &amp; lake).</p>
+      <div class="meta"><span data-i="ex2m1">+2 Factions</span><span data-i="ex2m2">+2 Maps</span></div>
+    </div>
+    <div class="card exp-card">
+      <div class="num">III</div>
+      <h3>🐗 <span data-i="ex3t">The Marauder Expansion</span></h3>
+      <p data-i="ex3d">Adds the <b>Lord of the Hundreds</b> (boar warlord with snowballing warbands) and the <b>Keepers in Iron</b> (deer knights hunting lost Relics), plus more Vagabonds and the <b>Hirelings</b> system for variable player counts.</p>
+      <div class="meta"><span data-i="ex3m1">+2 Factions</span><span data-i="ex3m2">Hirelings</span></div>
+    </div>
+    <div class="card exp-card">
+      <div class="num">★</div>
+      <h3>🤖 <span data-i="ex4t">Clockwork &amp; Solo Play</span></h3>
+      <p data-i="ex4d"><b>Clockwork Expansion</b> lets you play solo or co-op against automa opponents. <b>Hirelings</b> (Marauder) add semi-cooperative mercenary pieces for 2–3 player games that would otherwise feel thin.</p>
+      <div class="meta"><span data-i="ex4m1">Solo / Co-op</span><span data-i="ex4m2">Variable Count</span></div>
+    </div>
   </div>
-  <div class="tip" style="margin-top:24px"><span style="font-size:1.4rem">🛒</span><span data-i="exTip"><b>Suggested buy order (most players agree):</b> Base game → Marauder (best 2–3p fix) → Riverfolk (Lizard Cult + solo) → Underworld (maps + Corvids/Duchy). But many buy by whichever faction theme they love most. All are excellent.</span></div>
 </section>
 
-<!-- ===== GLOSSARY ===== -->
-<section id="glossary">
+<!-- ============================================================
+     BATTLE MAP — interactive hex board
+     ============================================================ -->
+<section id="map" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="glEyebrow">Speak Woodland</div>
-    <h2 data-i="glTitle">Glossary of Terms</h2>
-    <p data-i="glSub">Search or scroll. Every term a teaching table gets asked.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="mapEy">Interactive</div>
+      <h2 data-i="mapT">The <em>woodland map.</em></h2>
+    </div>
+    <div class="right" data-i="mapR">A simplified hex board showing clearings, suits, ruins, and faction presence. Click hexes to add pieces and explore the map.</div>
   </div>
-  <div class="gloss-search">
-    <input type="text" id="glossInput" placeholder="Type a word… e.g. ambush, decree, sympathy" data-i="glSearch">
+
+  <div class="grid g2" style="align-items:start">
+    <div class="battle-map">
+      <div class="hex-grid" id="hexGrid"></div>
+    </div>
+    <div class="card">
+      <h3>🗺 <span data-i="mapInfo">Map Legend</span></h3>
+      <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; margin-top:8px">
+        <li><b style="color:var(--forest)">🟩 Mouse clearing</b> <span data-i="mapL1" style="color:var(--ink-2)">— small creatures, quieter battles</span></li>
+        <li><b style="color:var(--gold)">🟨 Rabbit clearing</b> <span data-i="mapL2" style="color:var(--ink-2)">— middle of the map, central conflicts</span></li>
+        <li><b style="color:var(--ember)">🟧 Fox clearing</b> <span data-i="mapL3" style="color:var(--ink-2)">— deep woodland, often contested</span></li>
+        <li><b>🏚 Ruins</b> <span data-i="mapL4" style="color:var(--ink-2)">— only the Vagabond can loot them</span></li>
+        <li><b>🟧 Cat presence</b> <span data-i="mapL5" style="color:var(--ink-2)">— Marquise de Cat rules here</span></li>
+        <li><b>🟩 Eyrie presence</b> <span data-i="mapL6" style="color:var(--ink-2)">— Eyrie Dynasties roost here</span></li>
+        <li><b>🟨 Alliance presence</b> <span data-i="mapL7" style="color:var(--ink-2)">— Woodland Alliance sympathy planted</span></li>
+      </ul>
+      <div style="margin-top:14px; padding:12px; background:var(--paper-2); border-radius:8px; font-size:.85rem; color:var(--ink-2)">
+        <b data-i="mapTip">Click a hex</b> <span data-i="mapTip2">to cycle through factions (Cat → Eyrie → Alliance → clear). Right-click to leave a ruin.</span>
+      </div>
+    </div>
   </div>
-  <div class="gloss-list" id="glossList"></div>
 </section>
 
-<!-- ===== TOOLS ===== -->
-<section id="tools">
+<!-- ============================================================
+     GLOSSARY
+     ============================================================ -->
+<section id="glossary" class="reveal">
   <div class="sec-head">
-    <div class="sec-eyebrow" data-i="tlEyebrow">Interactive</div>
-    <h2 data-i="tlTitle">Teaching &amp; Play Tools</h2>
-    <p data-i="tlSub">Three helpers you can use while you teach or play. Refresh to restart them.</p>
+    <div class="left">
+      <div class="sec-eyebrow" data-i="glEy">Speak Woodland</div>
+      <h2 data-i="glT">Glossary of <em>terms</em>.</h2>
+    </div>
+    <div class="right" data-i="glR">Every term a teaching table gets asked. Search or scroll.</div>
   </div>
 
-  <div class="grid g2" style="margin-bottom:26px">
-    <div class="card"><h3>🧠 <span data-i="tool1t">Rules Quiz</span></h3><p data-i="tool1d">Test yourself (or your students) on the core rules. 8 questions, instant feedback + a score.</p><a class="btn primary" href="#rulesQuiz" data-i="tool1b">Start Quiz →</a></div>
-    <div class="card"><h3>🦊 <span data-i="tool2t">“Which Faction Are You?” Quiz</span></h3><p data-i="tool2d">Answer 5 gut-feeling questions and find the faction whose personality matches yours.</p><a class="btn primary" href="#factionQuiz" data-i="tool2b">Find Out →</a></div>
+  <div class="searchbox" style="max-width:500px; margin-bottom:24px">
+    <span class="mag">🔎</span>
+    <input id="glossInput" type="search" placeholder="Type a word… e.g. ambush, decree, sympathy" data-i="glSearch">
   </div>
 
-  <div id="rulesQuiz" class="card" style="max-width:860px;margin:0 auto">
-    <h3 style="margin-bottom:6px" data-i="rulesQuizTitle">🎓 Rules Quiz</h3>
-    <div class="quiz-score" id="rulesScore" style="margin-bottom:14px">0 / 8</div>
+  <div class="gloss-grid" id="glossList"></div>
+</section>
+
+<!-- ============================================================
+     TOOLS — quizzes, helper, dice, achievements
+     ============================================================ -->
+<section id="tools" class="reveal">
+  <div class="sec-head">
+    <div class="left">
+      <div class="sec-eyebrow" data-i="tlEy">Tools</div>
+      <h2 data-i="tlT">Teaching &amp; play <em>tools.</em></h2>
+    </div>
+    <div class="right" data-i="tlR">Five interactive helpers: rules quiz, faction personality quiz, turn checklist, dice roller, and an achievements system.</div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:30px">
+    <div class="card">
+      <h3>🧠 <span data-i="tool1t">Rules Quiz</span></h3>
+      <p data-i="tool1d">10 questions on the core rules with instant feedback and a score. Test yourself or your students.</p>
+      <a class="btn primary" href="#rulesQuiz" style="margin-top:14px" data-i="tool1b">Start Quiz →</a>
+    </div>
+    <div class="card">
+      <h3>🦊 <span data-i="tool2t">"Which Faction Are You?" Quiz</span></h3>
+      <p data-i="tool2d">Answer 5 gut-feeling questions and find the faction whose personality matches yours.</p>
+      <a class="btn primary" href="#factionQuiz" style="margin-top:14px" data-i="tool2b">Find Out →</a>
+    </div>
+    <div class="card">
+      <h3>🎲 <span data-i="tool3t">Battle Dice Roller</span></h3>
+      <p data-i="tool3d">Roll the two custom ROOT dice. Higher roll = attacker hits, lower = defender hits. Includes Ambush.</p>
+      <a class="btn primary" href="#diceTool" style="margin-top:14px" data-i="tool3b">Roll Dice →</a>
+    </div>
+    <div class="card">
+      <h3>🏅 <span data-i="tool4t">Achievements</span></h3>
+      <p data-i="tool4d">Unlock achievements as you explore the manual. Click sections, take quizzes, change themes, and more.</p>
+      <a class="btn primary" href="#achievements" style="margin-top:14px" data-i="tool4b">View All →</a>
+    </div>
+  </div>
+
+  <div id="rulesQuiz" class="tool-card">
+    <div class="tool-num">01</div>
+    <h3 data-i="rulesQuizTitle">🎓 Rules Quiz</h3>
+    <div class="tool-sub" data-i="rulesQuizSub">10 questions, instant feedback, your score at the end.</div>
+    <div class="quiz-score" id="rulesScore">0 / 10</div>
+    <div class="progress"><div id="rulesProgress"></div></div>
     <div id="rulesQuizContainer"></div>
-    <div class="quiz-foot" style="display:none" id="rulesQuizFoot">
-      <div class="progress-track"><div class="progress-fill" id="rulesProgress"></div></div>
+    <div class="quiz-foot" id="rulesQuizFoot" style="display:none">
       <button class="btn ghost" id="rulesNext" data-i="next">Next →</button>
     </div>
   </div>
 
-  <div id="factionQuiz" class="card" style="max-width:860px;margin:34px auto 0">
-    <h3 style="margin-bottom:6px" data-i="factionQuizTitle">🦊 Which Faction Are You?</h3>
-    <p style="color:var(--fg-2);font-size:.95rem;margin-bottom:20px" data-i="factionQuizSub">Answer honestly. There are no wrong answers — only woodland personalities.</p>
+  <div id="factionQuiz" class="tool-card">
+    <div class="tool-num">02</div>
+    <h3 data-i="factionQuizTitle">🦊 Which Faction Are You?</h3>
+    <div class="tool-sub" data-i="factionQuizSub">Answer honestly. No wrong answers — only woodland personalities.</div>
     <div id="fqContainer"></div>
   </div>
 
-  <div class="helper" style="margin:34px auto 0">
-    <h3 style="margin-bottom:8px" data-i="helperTitle">📋 Turn Helper Checklist</h3>
-    <p style="color:var(--fg-2);font-size:.9rem;margin-bottom:18px" data-i="helperSub">Tick off each step as your group works through a turn. Refresh to reset.</p>
-    <div class="helper-progress"><div class="bar"><div class="fill" id="helperFill"></div></div><div class="lbl" id="helperLabel">0 / 8</div></div>
+  <div id="diceTool" class="tool-card">
+    <div class="tool-num">03</div>
+    <h3 data-i="diceTitle">🎲 Battle Dice Roller</h3>
+    <div class="tool-sub" data-i="diceSub">Roll the two custom ROOT dice. See the outcome of a battle round.</div>
+    <div class="dice" id="dice">?</div>
+    <div class="dice-result" id="diceResult" data-i="diceStart">Click the dice to roll</div>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:18px">
+      <button class="btn primary" id="rollBtn" data-i="rollBtn">Roll!</button>
+      <button class="btn ghost" id="ambushBtn" data-i="ambushBtn">+ Ambush (2 hits)</button>
+    </div>
+  </div>
+
+  <div id="achievements" class="tool-card">
+    <div class="tool-num">04</div>
+    <h3 data-i="achTitle">🏅 Achievements</h3>
+    <div class="tool-sub"><span data-i="achSub">Earn these by exploring the manual.</span> <span id="achCount">0</span>/<span id="achTotal">8</span> <span data-i="achSub2">unlocked.</span></div>
+    <div id="achList"></div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-num">05</div>
+    <h3 data-i="helperTitle">📋 Turn Helper Checklist</h3>
+    <div class="tool-sub" data-i="helperSub">Tick off each step as your group works through a turn. Refresh to reset.</div>
+    <div id="turnProgress"><div></div></div>
     <div id="helperSteps"></div>
-    <button class="reset" onclick="resetHelper()" data-i="helperReset">↺ Reset</button>
   </div>
 </section>
 
-<!-- ===== APPENDIX ===== -->
-<section id="appendix">
-  <div class="sec-head">
-    <div class="sec-eyebrow" data-i="apEyebrow">Housekeeping</div>
-    <h2 data-i="apTitle">Sources, Credits &amp; the Fine Print</h2>
+<!-- ============================================================
+     MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="factionModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-art" id="mArt"></div>
+      <div class="meta">
+        <div class="sub" id="mSub">Base Game · Builder</div>
+        <h3 id="mTitle">Marquise de Cat</h3>
+        <div class="diff" id="mDiff">★ ★ ☆ ☆ ☆</div>
+      </div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot">
+      <button class="btn primary" onclick="closeModal()" data-i="mClose">Close</button>
+    </div>
   </div>
-  <div class="prose">
-    <p data-i="apP1">This is an unofficial, fan-made teaching resource. ROOT is designed by <b>Cole Wehrle</b>, published by <b>Leder Games</b>, illustrated by <b>Kyle Ferrin</b>. The authoritative rules are in <b>The Law of Root</b>. For the full rules reference: <a href="https://root.livingrules.io" target="_blank" rel="noopener">root.livingrules.io</a> and <a href="https://boardgamegeek.com/boardgame/237182/root" target="_blank" rel="noopener">BoardGameGeek</a>.</p>
-    <p data-i="apP2">Buy the game &amp; support the creators at <a href="https://ledergames.com" target="_blank" rel="noopener">ledergames.com</a>. This site is a study aid, not a replacement for the real rulebook or components.</p>
-  </div>
-</section>
+</div>
 
 </main>
 
 <footer>
-  <div><b data-i="footBrand">Root Academy</b> <span data-i="footSub">— a fan teaching guide to ROOT.</span></div>
-  <div class="disclaimer" data-i="footDisc">Not affiliated with, or endorsed by, Leder Games. ROOT, its factions, and artwork are © their respective owners. Built for education and fandom.</div>
+  <div class="meta" data-i="fMeta">Fan-Made · Educational · English & فارسی</div>
+  <h3>Made of <em>paper</em>,<br>made for the <em>woodland</em>.</h3>
+  <p class="disc" data-i="fDisc">This is an unofficial, fan-made teaching manual. ROOT is designed by Cole Wehrle, published by Leder Games, illustrated by Kyle Ferrin. The authoritative rules are in The Law of Root. Buy the game at ledergames.com. This manual exists for education and love of the craft.</p>
+  <p class="disc" style="margin-top:14px; font-size:.7rem; color:var(--ink-3)">© 2026 · root-academy · v2.0 papercut</p>
 </footer>
 
 <script src="app.js"></script>
