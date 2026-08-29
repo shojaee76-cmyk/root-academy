@@ -114,20 +114,8 @@ a { color: var(--ember); text-decoration: none; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border: 2px solid var(--paper-2); border-radius: 7px; }
 
 /* ============================================================
-   CUSTOM CURSOR + MAGNETIC POINTER TRAIL
+   (Custom cursor removed — use the normal browser cursor.)
    ============================================================ */
-.cursor-dot, .cursor-ring {
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9999;
-  border-radius: 50%;
-  mix-blend-mode: difference;
-  will-change: transform;
-}
-.cursor-dot { width: 8px; height: 8px; background: var(--ember); transform: translate(-50%,-50%); transition: width .2s, height .2s, background .2s; }
-.cursor-ring { width: 38px; height: 38px; border: 1.5px solid var(--ink); transform: translate(-50%,-50%); transition: width .3s, height .3s, border-color .3s; }
-.cursor-dot.hover { width: 16px; height: 16px; background: var(--ink); }
-.cursor-ring.hover { width: 60px; height: 60px; border-color: var(--ember); }
-@media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 
 /* ============================================================
    TOPBAR
@@ -994,55 +982,54 @@ body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
 }
 
 /* ============================================================
-   BATTLE MAP — interactive hex board
+   BATTLE MAP — real Autumn map (SVG, papercut)
    ============================================================ */
 .battle-map {
   position: relative;
   background: var(--paper-2);
   border: 2px solid var(--ink);
   border-radius: var(--cut-mid);
-  padding: 24px;
+  padding: 18px;
   box-shadow: 8px 8px 0 var(--ink);
   overflow: hidden;
 }
 .battle-map::before {
   content: ""; position: absolute; inset: 0;
   background-image: var(--paper-grain);
-  opacity: .3; pointer-events: none;
+  opacity: .35; pointer-events: none;
 }
-.hex-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  max-width: 700px;
-  margin: 0 auto;
-  position: relative;
-}
-.hex {
-  aspect-ratio: 1;
-  display: grid; place-items: center;
-  font-size: .7rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  border: 1.5px solid var(--border-2);
+#rootBoard { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+#rootBoard .hex-grp { transition: filter .2s, transform .2s; transform-box: fill-box; transform-origin: center; }
+#rootBoard .hex-grp:hover { filter: brightness(1.15) drop-shadow(0 4px 6px rgba(0,0,0,.3)); cursor: pointer; }
+#rootBoard .hex-grp:hover polygon:first-child { stroke: var(--ember); stroke-width: 4; }
+#rootBoard .hex-grp polygon:first-child { transition: stroke .2s, stroke-width .2s; }
+
+.clearing-detail {
+  padding: 18px;
   background: var(--paper);
-  color: var(--ink-3);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all .2s;
-  position: relative;
+  border: 1.5px solid var(--border-2);
+  border-radius: var(--cut-sm);
+  margin-top: 6px;
+  box-shadow: 3px 3px 0 var(--border-2);
+  min-height: 80px;
+  opacity: .5;
+  transition: opacity .3s;
 }
-.hex .suit { font-size: 1.1rem; }
-.hex.mouse { background: color-mix(in srgb, var(--forest) 12%, var(--paper)); }
-.hex.rabbit { background: color-mix(in srgb, var(--gold) 12%, var(--paper)); }
-.hex.fox { background: color-mix(in srgb, var(--ember) 10%, var(--paper)); }
-.hex.ruin::after {
-  content: "🏚"; position: absolute; bottom: 2px; right: 4px; font-size: .8rem;
+.clearing-detail.show { opacity: 1; border-color: var(--ember); }
+.cd-head { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
+.cd-emoji { font-size: 1.8rem; }
+.cd-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600; color: var(--ember); }
+.cd-note { font-size: .92rem; line-height: 1.6; color: var(--ink); margin-bottom: 10px; }
+.cd-adj { font-size: .82rem; color: var(--ink-2); padding: 8px 10px; background: var(--paper-2); border-radius: 6px; margin-bottom: 8px; }
+.cd-adj b { color: var(--forest); }
+.cd-tip { font-size: .76rem; color: var(--ink-3); font-style: italic; border-top: 1px dashed var(--border-2); padding-top: 8px; }
+
+@media (max-width: 700px) {
+  .battle-map { padding: 8px; }
+  .cd-head { flex-wrap: wrap; }
+  .cd-emoji { font-size: 1.4rem; }
+  .cd-title { font-size: 1rem; }
 }
-.hex:hover { transform: scale(1.08); z-index: 2; box-shadow: 0 0 0 3px var(--ember); }
-.hex.has-cat { box-shadow: inset 0 0 0 3px var(--ember); }
-.hex.has-eyrie { box-shadow: inset 0 0 0 3px var(--forest); }
-.hex.has-alliance { box-shadow: inset 0 0 0 3px var(--gold); }
 
 /* ============================================================
    FOOTER
@@ -1257,10 +1244,6 @@ body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
 </style>
 </head>
 <body lang="en">
-
-<!-- Floating custom cursor -->
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
 
 <!-- Particle layer (floating leaves) -->
 <canvas id="particles"></canvas>
@@ -1650,30 +1633,253 @@ body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
 <section id="map" class="reveal">
   <div class="sec-head">
     <div class="left">
-      <div class="sec-eyebrow" data-i="mapEy">Interactive</div>
-      <h2 data-i="mapT">The <em>woodland map.</em></h2>
+      <div class="sec-eyebrow" data-i="mapEy">The Board</div>
+      <h2 data-i="mapT">The <em>Autumn map.</em></h2>
     </div>
-    <div class="right" data-i="mapR">A simplified hex board showing clearings, suits, ruins, and faction presence. Click hexes to add pieces and explore the map.</div>
+    <div class="right" data-i="mapR">A faithful, hand-cut rendition of the standard Autumn map from the base game: twelve clearings, three suits, a river, three forest patches, and the starting pieces of every faction. Click any clearing to see what's there.</div>
   </div>
 
   <div class="grid g2" style="align-items:start">
-    <div class="battle-map">
-      <div class="hex-grid" id="hexGrid"></div>
+    <div class="card battle-map">
+      <svg id="rootBoard" viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Background paper -->
+        <defs>
+          <pattern id="paperTex" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="var(--paper-2)"/>
+            <circle cx="3" cy="3" r=".6" fill="var(--ink-2)" opacity=".08"/>
+            <circle cx="9" cy="8" r=".5" fill="var(--ink-2)" opacity=".06"/>
+            <circle cx="12" cy="12" r=".4" fill="var(--ink-2)" opacity=".05"/>
+          </pattern>
+          <radialGradient id="riverGrad">
+            <stop offset="0%" stop-color="#5da4c2" stop-opacity=".8"/>
+            <stop offset="100%" stop-color="#3a7a96" stop-opacity=".9"/>
+          </radialGradient>
+          <radialGradient id="mouseGrad">
+            <stop offset="0%" stop-color="#b0c89a" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#7a9b6a" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="rabbitGrad">
+            <stop offset="0%" stop-color="#e0c585" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#b8985a" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="foxGrad">
+            <stop offset="0%" stop-color="#d97544" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#a84a1c" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+
+        <!-- The board paper -->
+        <rect x="6" y="6" width="708" height="648" fill="url(#paperTex)" stroke="var(--ink-2)" stroke-width="2" rx="14"/>
+
+        <!-- Decorative title corner -->
+        <g transform="translate(28,30)">
+          <text x="0" y="0" font-family="Fraunces" font-style="italic" font-size="22" fill="var(--ink)" font-weight="500">Root — Autumn Map</text>
+          <text x="0" y="22" font-family="Inter" font-size="11" fill="var(--ink-2)" letter-spacing="2">12 CLEARINGS · 3 SUITS · 1 RIVER · 3 FORESTS · 3 RUINS</text>
+        </g>
+
+        <!-- Compass rose -->
+        <g transform="translate(660,50)">
+          <circle cx="0" cy="0" r="20" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
+          <polygon points="0,-16 4,0 0,16 -4,0" fill="var(--ember)" stroke="var(--ink-2)" stroke-width="1"/>
+          <text x="0" y="-22" text-anchor="middle" font-family="Fraunces" font-size="11" fill="var(--ink-2)">N</text>
+        </g>
+
+        <!-- Clearing hexes - 3 columns x 4 rows -->
+        <!-- Each hex is ~140 wide, ~120 tall, with 60 vertical offset for staggered rows -->
+
+        <!-- ROW 1: Fox, Rabbit, River (mouse) -->
+        <g class="hex-grp" data-clearing="1">
+          <polygon points="100,140 175,98 250,140 250,224 175,266 100,224" fill="url(#foxGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="175" y="185" text-anchor="middle" font-size="38" font-family="serif">🦊</text>
+          <text x="175" y="220" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">1 · FOX</text>
+          <text x="175" y="148" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 1</text>
+        </g>
+        <g class="hex-grp" data-clearing="2">
+          <polygon points="310,140 385,98 460,140 460,224 385,266 310,224" fill="url(#rabbitGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="385" y="185" text-anchor="middle" font-size="38" font-family="serif">🐇</text>
+          <text x="385" y="220" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">2 · RABBIT</text>
+          <text x="385" y="148" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 2</text>
+          <!-- forest marker -->
+          <g transform="translate(335,160)"><polygon points="6,12 0,4 12,4" fill="#4a6b3a" stroke="var(--ink)" stroke-width="1"/><rect x="5" y="12" width="2" height="3" fill="var(--ink)"/></g>
+          <g transform="translate(355,170)"><polygon points="5,10 0,3 10,3" fill="#4a6b3a" stroke="var(--ink)" stroke-width="1"/><rect x="4" y="10" width="2" height="3" fill="var(--ink)"/></g>
+        </g>
+        <g class="hex-grp" data-clearing="3">
+          <polygon points="520,140 595,98 670,140 670,224 595,266 520,224" fill="url(#riverGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 535 200 Q 560 175 590 195 Q 625 215 655 190" stroke="var(--paper)" stroke-width="1.5" fill="none" opacity=".5"/>
+          <text x="595" y="170" text-anchor="middle" font-size="22" font-family="serif">〰️</text>
+          <text x="595" y="205" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">3 · RIVER</text>
+          <text x="595" y="148" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 3</text>
+        </g>
+
+        <!-- ROW 2: Mouse, Fox, Rabbit -->
+        <g class="hex-grp" data-clearing="4">
+          <polygon points="100,295 175,253 250,295 250,379 175,421 100,379" fill="url(#mouseGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="175" y="340" text-anchor="middle" font-size="38" font-family="serif">🐭</text>
+          <text x="175" y="375" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">4 · MOUSE</text>
+          <text x="175" y="303" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 4</text>
+        </g>
+        <g class="hex-grp" data-clearing="5">
+          <polygon points="310,295 385,253 460,295 460,379 385,421 310,379" fill="url(#foxGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="385" y="340" text-anchor="middle" font-size="38" font-family="serif">🦊</text>
+          <text x="385" y="375" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">5 · FOX</text>
+          <text x="385" y="303" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 5</text>
+          <g transform="translate(345,315)"><polygon points="6,12 0,4 12,4" fill="#4a6b3a" stroke="var(--ink)" stroke-width="1"/><rect x="5" y="12" width="2" height="3" fill="var(--ink)"/></g>
+          <g transform="translate(425,310)"><polygon points="5,10 0,3 10,3" fill="#4a6b3a" stroke="var(--ink)" stroke-width="1"/><rect x="4" y="10" width="2" height="3" fill="var(--ink)"/></g>
+        </g>
+        <g class="hex-grp" data-clearing="6">
+          <polygon points="520,295 595,253 670,295 670,379 595,421 520,379" fill="url(#rabbitGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="595" y="340" text-anchor="middle" font-size="38" font-family="serif">🐇</text>
+          <text x="595" y="375" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">6 · RABBIT</text>
+          <text x="595" y="303" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 6</text>
+        </g>
+
+        <!-- ROW 3: River (mouse), Rabbit, Mouse -->
+        <g class="hex-grp" data-clearing="7">
+          <polygon points="100,450 175,408 250,450 250,534 175,576 100,534" fill="url(#riverGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 115 510 Q 145 485 180 505 Q 220 525 245 500" stroke="var(--paper)" stroke-width="1.5" fill="none" opacity=".5"/>
+          <text x="175" y="480" text-anchor="middle" font-size="22" font-family="serif">〰️</text>
+          <text x="175" y="515" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">7 · RIVER</text>
+          <text x="175" y="458" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 7</text>
+        </g>
+        <g class="hex-grp" data-clearing="8">
+          <polygon points="310,450 385,408 460,450 460,534 385,576 310,534" fill="url(#rabbitGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="385" y="495" text-anchor="middle" font-size="38" font-family="serif">🐇</text>
+          <text x="385" y="530" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">8 · RABBIT</text>
+          <text x="385" y="458" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 8</text>
+          <g transform="translate(345,470)"><polygon points="6,12 0,4 12,4" fill="#4a6b3a" stroke="var(--ink)" stroke-width="1"/><rect x="5" y="12" width="2" height="3" fill="var(--ink)"/></g>
+        </g>
+        <g class="hex-grp" data-clearing="9">
+          <polygon points="520,450 595,408 670,450 670,534 595,576 520,534" fill="url(#mouseGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="595" y="495" text-anchor="middle" font-size="38" font-family="serif">🐭</text>
+          <text x="595" y="530" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">9 · MOUSE</text>
+          <text x="595" y="458" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 9</text>
+        </g>
+
+        <!-- ROW 4: Rabbit, River, Fox -->
+        <g class="hex-grp" data-clearing="10">
+          <polygon points="100,605 175,563 250,605 250,640 175,640 100,640" fill="url(#rabbitGrad)" stroke="var(--ink)" stroke-width="2.5" opacity="0"/>
+          <polygon points="100,565 175,523 250,565 250,649 175,691 100,649" fill="url(#rabbitGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="175" y="610" text-anchor="middle" font-size="38" font-family="serif">🐇</text>
+          <text x="175" y="645" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--ink)" font-weight="700">10 · RABBIT</text>
+          <text x="175" y="573" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--ink-2)" font-style="italic">clearing 10</text>
+        </g>
+        <g class="hex-grp" data-clearing="11">
+          <polygon points="310,565 385,523 460,565 460,649 385,691 310,649" fill="url(#riverGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 325 625 Q 355 600 390 620 Q 430 640 455 615" stroke="var(--paper)" stroke-width="1.5" fill="none" opacity=".5"/>
+          <text x="385" y="595" text-anchor="middle" font-size="22" font-family="serif">〰️</text>
+          <text x="385" y="630" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">11 · RIVER</text>
+          <text x="385" y="573" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 11</text>
+        </g>
+        <g class="hex-grp" data-clearing="12">
+          <polygon points="520,565 595,523 670,565 670,649 595,691 520,649" fill="url(#foxGrad)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="595" y="610" text-anchor="middle" font-size="38" font-family="serif">🦊</text>
+          <text x="595" y="645" text-anchor="middle" font-family="Inter" font-size="13" fill="var(--paper)" font-weight="700">12 · FOX</text>
+          <text x="595" y="573" text-anchor="middle" font-family="Fraunces" font-size="10" fill="var(--paper)" font-style="italic">clearing 12</text>
+        </g>
+
+        <!-- Paths between adjacent clearings (dotted lines) -->
+        <g stroke="var(--ink-2)" stroke-width="2" fill="none" stroke-dasharray="3 3" opacity=".5">
+          <!-- horizontal paths -->
+          <line x1="250" y1="182" x2="310" y2="182"/>
+          <line x1="460" y1="182" x2="520" y2="182"/>
+          <line x1="250" y1="337" x2="310" y2="337"/>
+          <line x1="460" y1="337" x2="520" y2="337"/>
+          <line x1="250" y1="492" x2="310" y2="492"/>
+          <line x1="460" y1="492" x2="520" y2="492"/>
+          <line x1="250" y1="607" x2="310" y2="607"/>
+          <line x1="460" y1="607" x2="520" y2="607"/>
+        </g>
+
+        <!-- Ruins (3 clearings have ruins at start) -->
+        <g class="ruin-marker" transform="translate(160,200)">
+          <rect x="-12" y="-10" width="24" height="20" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.5" opacity=".9"/>
+          <polygon points="-12,-10 0,-18 12,-10" fill="var(--ink-2)" opacity=".7"/>
+          <rect x="-3" y="-2" width="6" height="12" fill="var(--ink-2)" opacity=".5"/>
+          <text x="0" y="22" text-anchor="middle" font-family="Fraunces" font-size="8" fill="var(--ink-2)" font-style="italic">ruin</text>
+        </g>
+        <g class="ruin-marker" transform="translate(580,355)">
+          <rect x="-12" y="-10" width="24" height="20" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.5" opacity=".9"/>
+          <polygon points="-12,-10 0,-18 12,-10" fill="var(--ink-2)" opacity=".7"/>
+          <rect x="-3" y="-2" width="6" height="12" fill="var(--ink-2)" opacity=".5"/>
+          <text x="0" y="22" text-anchor="middle" font-family="Fraunces" font-size="8" fill="var(--ink-2)" font-style="italic">ruin</text>
+        </g>
+        <g class="ruin-marker" transform="translate(580,625)">
+          <rect x="-12" y="-10" width="24" height="20" fill="var(--paper-2)" stroke="var(--ink-2)" stroke-width="1.5" opacity=".9"/>
+          <polygon points="-12,-10 0,-18 12,-10" fill="var(--ink-2)" opacity=".7"/>
+          <rect x="-3" y="-2" width="6" height="12" fill="var(--ink-2)" opacity=".5"/>
+          <text x="0" y="22" text-anchor="middle" font-family="Fraunces" font-size="8" fill="var(--ink-2)" font-style="italic">ruin</text>
+        </g>
+
+        <!-- Faction starting positions -->
+        <!-- Marquise de Cat: sawmill+workshop+recruiter at clearings 10, 11, 12 (bottom row) -->
+        <g transform="translate(115,610)">
+          <circle cx="0" cy="0" r="9" fill="#3a4a5a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="11" fill="var(--paper)">⚙</text>
+        </g>
+        <g transform="translate(385,580)">
+          <rect x="-8" y="-8" width="16" height="16" fill="#3a4a5a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="11" fill="var(--paper)">⚒</text>
+        </g>
+        <g transform="translate(635,610)">
+          <polygon points="-9,8 0,-9 9,8" fill="#3a4a5a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="5" text-anchor="middle" font-size="11" fill="var(--paper)">⚔</text>
+        </g>
+
+        <!-- Eyrie roosts at top clearings 1, 2, 3 -->
+        <g transform="translate(135,150)">
+          <polygon points="0,-10 8,0 0,10 -8,0" fill="#7a3a3a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--paper)">R</text>
+        </g>
+        <g transform="translate(425,150)">
+          <polygon points="0,-10 8,0 0,10 -8,0" fill="#7a3a3a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--paper)">R</text>
+        </g>
+        <g transform="translate(635,150)">
+          <polygon points="0,-10 8,0 0,10 -8,0" fill="#7a3a3a" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--paper)">R</text>
+        </g>
+
+        <!-- Woodland Alliance sympathy tokens scattered -->
+        <g transform="translate(155,355)">
+          <circle cx="0" cy="0" r="7" fill="#2d5a3f" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="9" fill="var(--paper)">S</text>
+        </g>
+        <g transform="translate(555,495)">
+          <circle cx="0" cy="0" r="7" fill="#2d5a3f" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="9" fill="var(--paper)">S</text>
+        </g>
+        <g transform="translate(195,650)">
+          <circle cx="0" cy="0" r="7" fill="#2d5a3f" stroke="var(--paper)" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="9" fill="var(--paper)">S</text>
+        </g>
+
+        <!-- The Vagabond: starts in a forest clearing -->
+        <g transform="translate(385,340)">
+          <circle cx="0" cy="0" r="11" fill="#c84a1c" stroke="var(--paper)" stroke-width="2.5"/>
+          <text x="0" y="4" text-anchor="middle" font-size="13" fill="var(--paper)">🦝</text>
+        </g>
+
+        <!-- Bottom legend / scale -->
+        <g transform="translate(28,705)">
+          <text x="0" y="0" font-family="Inter" font-size="10" fill="var(--ink-2)" letter-spacing="1">⚙ MARQUISE BUILDINGS · ⚒ EYRIE ROOSTS ·  S WOODLAND ALLIANCE SYMPATHY · 🦝 THE VAGABOND</text>
+        </g>
+      </svg>
     </div>
+
     <div class="card">
-      <h3>🗺 <span data-i="mapInfo">Map Legend</span></h3>
-      <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px; margin-top:8px">
-        <li><b style="color:var(--forest)">🟩 Mouse clearing</b> <span data-i="mapL1" style="color:var(--ink-2)">— small creatures, quieter battles</span></li>
-        <li><b style="color:var(--gold)">🟨 Rabbit clearing</b> <span data-i="mapL2" style="color:var(--ink-2)">— middle of the map, central conflicts</span></li>
-        <li><b style="color:var(--ember)">🟧 Fox clearing</b> <span data-i="mapL3" style="color:var(--ink-2)">— deep woodland, often contested</span></li>
-        <li><b>🏚 Ruins</b> <span data-i="mapL4" style="color:var(--ink-2)">— only the Vagabond can loot them</span></li>
-        <li><b>🟧 Cat presence</b> <span data-i="mapL5" style="color:var(--ink-2)">— Marquise de Cat rules here</span></li>
-        <li><b>🟩 Eyrie presence</b> <span data-i="mapL6" style="color:var(--ink-2)">— Eyrie Dynasties roost here</span></li>
-        <li><b>🟨 Alliance presence</b> <span data-i="mapL7" style="color:var(--ink-2)">— Woodland Alliance sympathy planted</span></li>
-      </ul>
-      <div style="margin-top:14px; padding:12px; background:var(--paper-2); border-radius:8px; font-size:.85rem; color:var(--ink-2)">
-        <b data-i="mapTip">Click a hex</b> <span data-i="mapTip2">to cycle through factions (Cat → Eyrie → Alliance → clear). Right-click to leave a ruin.</span>
+      <h3>🗺 <span data-i="mapInfo">Clearing info</span></h3>
+      <p style="color:var(--ink-2); font-size:.9rem; margin: 6px 0 14px" data-i="mapR2">Click any clearing on the board to see its suit, what's there at setup, and any notes about it.</p>
+      <div id="clearingDetail" class="clearing-detail">
+        <p style="color:var(--ink-2); font-style:italic" data-i="mapIdle">Click a clearing to inspect it.</p>
       </div>
+      <h3 style="margin-top:18px">📜 <span data-i="mapSetup">Setup</span></h3>
+      <ul style="font-size:.88rem; color:var(--ink-2); line-height:1.7; padding-left: 18px">
+        <li data-i="mapS1">The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.</li>
+        <li data-i="mapS2">The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.</li>
+        <li data-i="mapS3">The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.</li>
+        <li data-i="mapS4">The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.</li>
+        <li data-i="mapS5">3 random clearings start with ruins (only the Vagabond can loot them).</li>
+      </ul>
     </div>
   </div>
 </section>

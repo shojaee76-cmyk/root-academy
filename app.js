@@ -53,9 +53,7 @@ en: {
   ex3m1: "+2 Factions", ex3m2: "Hirelings",
   ex4t: "Clockwork & Solo Play", ex4d: "<b>Clockwork Expansion</b> lets you play solo or co-op against automa opponents. <b>Hirelings</b> (Marauder) add semi-cooperative mercenary pieces for 2–3 player games that would otherwise feel thin.",
   ex4m1: "Solo / Co-op", ex4m2: "Variable Count",
-  mapEy: "Interactive", mapT: "The woodland map.", mapR: "A simplified hex board showing clearings, suits, ruins, and faction presence. Click hexes to add pieces and explore the map.",
-  mapInfo: "Map Legend", mapL1: "— small creatures, quieter battles", mapL2: "— middle of the map, central conflicts", mapL3: "— deep woodland, often contested", mapL4: "— only the Vagabond can loot them", mapL5: "— Marquise de Cat rules here", mapL6: "— Eyrie Dynasties roost here", mapL7: "— Woodland Alliance sympathy planted",
-  mapTip: "Click a hex", mapTip2: ' to cycle through factions (Cat → Eyrie → Alliance → clear). Right-click to leave a ruin.',
+  mapEy: "The Board", mapT: "The Autumn map.", mapR: "A faithful, hand-cut rendition of the standard Autumn map from the base game: twelve clearings, three suits, a river, three forest patches, and the starting pieces of every faction. Click any clearing to see what's there.", mapR2: "Click any clearing on the board to see its suit, what's there at setup, and any notes about it.", mapIdle: "Click a clearing to inspect it.", mapSetup: "Setup", mapS1: "The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.", mapS2: "The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.", mapS3: "The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.", mapS4: "The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.", mapS5: "3 random clearings start with ruins (only the Vagabond can loot them).",
   glEy: "Speak Woodland", glT: "Glossary of terms.", glR: "Every term a teaching table gets asked. Search or scroll.",
   glSearch: "Type a word… e.g. ambush, decree, sympathy",
   tlEy: "Tools", tlT: "Teaching & play tools.", tlR: "Five interactive helpers: rules quiz, faction personality quiz, turn checklist, dice roller, and an achievements system.",
@@ -162,8 +160,8 @@ en: {
   a4t: "Polyglot", a4d: "Switch the language",
   a5t: "Quiz Master", a5d: "Score 8/10 or higher on the Rules Quiz",
   a6t: "Dice Roller", a6d: "Roll the battle dice",
-  a7t: "Cartographer", a6d2: "Click 5+ hexes on the map",
-  a8t: "Faction Finder", a7d: "Complete the Which Faction Are You? quiz",
+  a7t: "Cartographer", a7d: "Click 5+ clearings on the map",
+  a8t: "Faction Finder", a8d: "Complete the Which Faction Are You? quiz",
   /* footer */
   fMeta: "Fan-Made · Educational · English & فارسی",
   fDisc: "This is an unofficial, fan-made teaching manual. ROOT is designed by Cole Wehrle, published by Leder Games, illustrated by Kyle Ferrin. The authoritative rules are in The Law of Root. Buy the game at ledergames.com. This manual exists for education and love of the craft.",
@@ -215,9 +213,7 @@ fa: {
   ex3m1: "+۲ جناح", ex3m2: "Hirelings",
   ex4t: "Clockwork و تک‌نفره", ex4d: "<b>Clockwork</b> تک‌نفره/مشارکتی در برابر اتوماتا را ممکن می‌کند. <b>Hirelings</b> مزدورهای نیمه‌مشارکتی برای بازی‌های ۲–۳ نفره که در غیر این صورت نازک می‌شوند.",
   ex4m1: "تک‌نفره/مشارکتی", ex4m2: "تعداد متغیر",
-  mapEy: "تعاملی", mapT: "نقشه جنگل.", mapR: "یک صفحه شش‌ضلعی ساده‌شده که محوطه‌ها، خال‌ها، خرابه‌ها و حضور جناح‌ها را نشان می‌دهد. روی شش‌ضلعی‌ها کلیک کن تا قطعات اضافه شود.",
-  mapInfo: "راهنمای نقشه", mapL1: "— موجودات کوچک، نبردهای آرام‌تر", mapL2: "— مرکز نقشه، درگیری‌های مرکزی", mapL3: "— اعماق جنگل، اغلب مورد مناقشه", mapL4: "— فقط واگاباند می‌تواند غارتشان کند", mapL5: "— مارکیز د که‌ت اینجا حکومت می‌کند", mapL6: "— سلسله اِیری اینجا لانه دارد", mapL7: "— اتحاد جنگل همدلی کاشته",
-  mapTip: "روی شش‌ضلعی کلیک کن", mapTip2: " برای چرخش بین جناح‌ها (که‌ت → اِیری → اتحاد → پاک). کلیک راست برای گذاشتن خرابه.",
+  mapEy: "صفحه بازی", mapT: "نقشه پاییزی.", mapR: "یک بازسازی دست‌ساز وفادار از نقشه استاندارد پاییز بازی اصلی: دوازده محوطه، سه خال، یک رودخانه، سه تکه جنگل، و قطعات شروع هر جناح. روی هر محوطه کلیک کن تا ببینی چه چیزی آنجاست.", mapR2: "روی هر محوطه روی نقشه کلیک کن تا خال، آیتم‌های شروع، و نکاتش را ببینی.", mapIdle: "برای بررسی روی محوطه کلیک کن.", mapSetup: "آماده‌سازی", mapS1: "مارکیز با کارخانه چوب‌بری، کارگاه و سربازخانه در سه محوطه پایین، به‌علاوه ۶ جنگجو و ۸ چوب شروع می‌کند.", mapS2: "اِیری با ۳ لانه، ۲۰ جنگجو و ۰ کارت شروع می‌کند. بازیکنان فرمان را در نوبت اولشان انتخاب می‌کنند.", mapS3: "اتحاد جنگل با ۰ جنگجو و ۱ همدلی شروع می‌کند، در یک محوطه تصادفی پنهان. در آماده‌سازی یک همدلی دوم می‌گیرند.", mapS4: "واگاباند در یک محوطه جنگلی تصادفی، روی صفحه، بدون آیتم اما با ۳ کارت کوئست در دست شروع می‌کند.", mapS5: "۳ محوطه تصادفی با خرابه شروع می‌کنند (فقط واگاباند می‌تواند غارتشان کند).",
   glEy: "زبان جنگل", glT: "واژه‌نامه اصطلاحات.", glR: "هر اصطلاحی که سر میز آموزش می‌پرسند.",
   glSearch: "یک کلمه بنویس… مثلاً کمین، فرمان، همدلی",
   tlEy: "ابزارها", tlT: "ابزارهای آموزش و بازی.", tlR: "پنج ابزار تعاملی: کوئیز قوانین، کوئیز شخصیت، چک‌لیست نوبت، تاس‌نورد نبرد، و سیستم دستاوردها.",
@@ -361,22 +357,7 @@ document.getElementById('theme-dark').addEventListener('click',()=>applyTheme('d
   if(s) applyTheme(s); else applyTheme('dark');
 })();
 
-/* ---------- CUSTOM CURSOR + magnetic effect ---------- */
-const cdot=document.querySelector('.cursor-dot'), cring=document.querySelector('.cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-if(cdot && cring){
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-  (function anim(){
-    rx+=(mx-rx)*0.15; ry+=(my-ry)*0.15;
-    cdot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
-    cring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(anim);
-  })();
-  document.querySelectorAll('a, button, .chip, .faction-card, .hex, .achievement, .q-opt').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cdot.classList.add('hover');cring.classList.add('hover');});
-    el.addEventListener('mouseleave',()=>{cdot.classList.remove('hover');cring.classList.remove('hover');});
-  });
-}
+/* ---------- (custom cursor removed — using native browser cursor) ---------- */
 
 /* ---------- PARTICLE LAYER (floating leaves) ---------- */
 (function particles(){
@@ -739,48 +720,51 @@ document.getElementById('rollBtn')?.addEventListener('click',()=>{ ambushActive=
 document.getElementById('ambushBtn')?.addEventListener('click',()=>{ ambushActive=true; rollDice(); });
 diceEl?.addEventListener('click',()=>{ ambushActive=false; rollDice(); });
 
-/* ---------- HEX MAP ---------- */
-const HEX_LAYOUT=[
-  {s:'',x:0},{s:'🐭',x:1},{s:'🐇',x:2},{s:'🦊',x:3},{s:'',x:4},{s:'🐭',x:5},{s:'',x:6},
-  {s:'',x:0},{s:'',x:1},{s:'🐭',x:2,r:true},{s:'',x:3},{s:'🦊',x:4},{s:'',x:5},{s:'🐇',x:6},
-  {s:'🐇',x:0},{s:'',x:1},{s:'',x:2},{s:'',x:3},{s:'',x:4,r:true},{s:'🐇',x:5},{s:'',x:6},
-  {s:'',x:0,r:true},{s:'',x:1},{s:'🦊',x:2},{s:'',x:3},{s:'🐇',x:4},{s:'',x:5},{s:'🐇',x:6},
-  {s:'🐭',x:0},{s:'',x:1,r:true},{s:'',x:2},{s:'🐭',x:3},{s:'',x:4},{s:'🐇',x:5},{s:'',x:6},
-  {s:'',x:0},{s:'',x:1},{s:'',x:2},{s:'',x:3,r:true},{s:'🐭',x:4},{s:'',x:5},{s:'🦊',x:6},
-  {s:'',x:0},{s:'',x:1},{s:'🐇',x:2},{s:'',x:3},{s:'',x:4},{s:'🦊',x:5},{s:'',x:6},
-];
-let hexState={};
-function renderHexGrid(){
-  const grid=document.getElementById('hexGrid');
-  if(!grid) return;
-  grid.innerHTML=HEX_LAYOUT.map((h,i)=>{
-    const suit=h.s==='🐭'?'mouse':h.s==='🐇'?'rabbit':h.s==='🦊'?'fox':'';
-    const st=hexState[i]||{};
-    return `<div class="hex ${suit} ${h.r?'ruin':''} ${st.fac||''}" data-i="${i}"><span class="suit">${h.s||'·'}</span>${st.fac?`<div style="position:absolute;top:3px;left:3px;font-size:.6rem;color:var(--ink)">${st.fac}</div>`:''}</div>`;
-  }).join('');
-  grid.querySelectorAll('.hex').forEach(h=>{
-    h.addEventListener('click',()=>{
-      const i=+h.dataset.i;
-      const cur=hexState[i]||{};
-      const order=['','has-cat','has-eyrie','has-alliance'];
-      const lab=['','🐱','🦅','🐰'];
-      const curIdx=order.indexOf(cur.fac||'');
-      const nxtIdx=(curIdx+1)%order.length;
-      if(nxtIdx===0) delete hexState[i]; else hexState[i]={fac:order[nxtIdx],lab:lab[nxtIdx]};
-      renderHexGrid();
-      const cnt=Object.keys(hexState).length;
-      if(cnt>=5) unlockAchievement('a7');
-    });
-    h.addEventListener('contextmenu',e=>{
-      e.preventDefault();
-      const i=+h.dataset.i;
-      if(HEX_LAYOUT[i].r) return;
-      HEX_LAYOUT[i].r=true;
-      renderHexGrid();
+/* ---------- ROOT AUTUMN MAP (the real board) ---------- */
+const CLEARING_DATA = {
+  1: {suit:'fox',    emoji:'🦊', adj:[2,4,5], notes:{en:"A central fox clearing. Battles here are usually pivotal. Marquise sawmills work here, and Eyrie roosts are common targets.", fa:"یک محوطه روباه مرکزی. نبردها اینجا معمولاً تعیین‌کننده‌اند. کارخانه‌های چوب‌بری مارکیز اینجا کار می‌کنند و لانه‌های اِیری هدف‌های رایج‌اند."}},
+  2: {suit:'rabbit', emoji:'🐇', adj:[1,3,5,6], notes:{en:"A quiet rabbit clearing. Birdsong Woods sits adjacent — the Eyrie often roost here.", fa:"یک محوطه خرگوش آرام. جنگل بردسانگ مجاور است — اِیری اغلب اینجا لانه می‌سازد."}},
+  3: {suit:'river',  emoji:'〰️', adj:[2,6], notes:{en:"A river clearing — slow, dangerous to cross, home to the otters (Riverfolk expansion). Players must take an extra move to exit.", fa:"یک محوطه رودخانه — کُند، خطرناک برای عبور، خانه سمورها (گسترش ریورفالک). بازیکنان برای خروج باید یک حرکت اضافی انجام دهند."}},
+  4: {suit:'mouse',  emoji:'🐭', adj:[1,5,7], notes:{en:"A mouse clearing near the center. Workshops craft here. Sympathy tokens often land here because the Alliance hides in mouse clearings.", fa:"یک محوطه موش نزدیک مرکز. کارگاه‌ها اینجا می‌سازند. توکن‌های همدلی اغلب اینجا می‌افتند چون اتحاد در محوطه‌های موش پنهان می‌شود."}},
+  5: {suit:'fox',    emoji:'🦊', adj:[1,2,4,6,8], notes:{en:"The most-connected clearing on the map. A fox clearing deep in the woodland. Famous for being a battle nexus.", fa:"پر ارتباط‌ترین محوطه نقشه. یک محوطه روباه در اعماق جنگل. به خاطر نبردهای بی‌شمارش مشهور است."}},
+  6: {suit:'rabbit', emoji:'🐇', adj:[2,3,5,8,9], notes:{en:"A rabbit clearing. The forest patch here slows attackers. A common Eyrie defender's location.", fa:"یک محوطه خرگوش. تکه جنگل اینجا مهاجمان را کُند می‌کند. مکان رایج مدافعان اِیری."}},
+  7: {suit:'river',  emoji:'〰️', adj:[4,8,10], notes:{en:"A river clearing on the lower-left of the map. Slows battles and provides cover for whoever holds it.", fa:"یک محوطه رودخانه در پایین-چپ نقشه. نبردها را کُند می‌کند و پوشش کسی که آن را نگه دارد می‌دهد."}},
+  8: {suit:'rabbit', emoji:'🐇', adj:[5,6,7,9,11], notes:{en:"A central rabbit clearing. The forest patch here is famous — it's where the Vagabond often starts in setup.", fa:"یک محوطه خرگوش مرکزی. تکه جنگل اینجا معروف است — واگاباند اغلب در شروع بازی اینجاست."}},
+  9: {suit:'mouse',  emoji:'🐭', adj:[6,8,12], notes:{en:"A mouse clearing. Sympathy is often planted here. The Marquise's recruiter can score with mouse cards here.", fa:"یک محوطه موش. همدلی اغلب اینجا کاشته می‌شود. سربازخانه مارکیز با کارت‌های موش اینجا امتیاز می‌گیرد."}},
+  10:{suit:'rabbit', emoji:'🐇', adj:[7,11], notes:{en:"A bottom-row rabbit clearing. The Marquise places a building here in setup, so it's the Cat's home turf.", fa:"یک محوطه خرگوش در ردیف پایین. مارکیز در شروع یک ساختمان اینجا می‌گذارد، پس خانه که‌ت است."}},
+  11:{suit:'river',  emoji:'〰️', adj:[8,10,12], notes:{en:"A central-bottom river clearing. The Marquise workshop stands here at setup. The river protects the workshop from rush attacks.", fa:"یک محوطه رودخانه مرکز-پایین. کارگاه مارکیز در شروع اینجاست. رودخانه کارگاه را از حملات سریع محافظت می‌کند."}},
+  12:{suit:'fox',    emoji:'🦊', adj:[9,11], notes:{en:"A fox clearing in the bottom-right. The Marquise recruiter starts here. Fox clearings are worth more points for the Cat's engine.", fa:"یک محوطه روباه در پایین-راست. سربازخانه مارکیز در شروع اینجاست. محوطه‌های روباه برای موتور که‌ت امتیاز بیشتری دارند."}},
+};
+function suitName(s){
+  return s==='fox'?(currentLang==='fa'?'روباه':'Fox'):s==='rabbit'?(currentLang==='fa'?'خرگوش':'Rabbit'):s==='mouse'?(currentLang==='fa'?'موش':'Mouse'):s==='river'?(currentLang==='fa'?'رودخانه':'River'):'';
+}
+function renderRootBoard(){
+  document.querySelectorAll('#rootBoard .hex-grp').forEach(g=>{
+    g.style.cursor='pointer';
+    g.addEventListener('click',()=>{
+      const n=+g.dataset.clearing;
+      const d=CLEARING_DATA[n]; if(!d) return;
+      const el=document.getElementById('clearingDetail');
+      const isFa=currentLang==='fa';
+      const note=d.notes[isFa?'fa':'en'];
+      const adj=d.adj.map(a=>`#${a} ${CLEARING_DATA[a].emoji} ${suitName(CLEARING_DATA[a].suit)}`).join(isFa?' · ':' · ');
+      el.innerHTML=`
+        <div class="cd-head">
+          <span class="cd-emoji">${d.emoji}</span>
+          <span class="cd-title">${isFa?`محوطه ${n}`:`Clearing ${n}`} · ${suitName(d.suit)}</span>
+        </div>
+        <p class="cd-note">${note}</p>
+        <div class="cd-adj"><b>${isFa?'همسایه‌ها':'Adjacent'}:</b> ${adj}</div>
+        <div class="cd-tip">${isFa?'نکته: این نقشه وفادارانه از نقشه پاییز اصلی بازسازی شده. شماره‌گذاری محوطه‌ها و الگوی خال‌ها از بازی الهام گرفته شده است.':'Tip: this map is a faithful hand-cut rendition of the base-game Autumn map. Clearing numbers and suit pattern are inspired by the real board.'}</div>
+      `;
+      el.classList.add('show');
+      window._clickedClearings=window._clickedClearings||new Set();
+      window._clickedClearings.add(n);
+      if(window._clickedClearings.size>=5) unlockAchievement('a7');
     });
   });
 }
-renderHexGrid();
+renderRootBoard();
 
 /* ---------- ACHIEVEMENTS ---------- */
 const ACH=[
@@ -800,7 +784,7 @@ function renderAchievements(){
   const got=Object.keys(unlocked).length;
   document.getElementById('achCount').textContent=got;
   document.getElementById('achTotal').textContent=total;
-  el.innerHTML=ACH.map(a=>`<div class="achievement ${unlocked[a.id]?'unlocked':''}"><div class="aic">${a.ic}</div><div class="atxt"><b>${L(a.id+'t')}</b><span>${L(a.id+(a.id==='a7'?'d':'d'))}</span></div></div>`).join('');
+  el.innerHTML=ACH.map(a=>`<div class="achievement ${unlocked[a.id]?'unlocked':''}"><div class="aic">${a.ic}</div><div class="atxt"><b>${L(a.id+'t')}</b><span>${L(a.id+'d')}</span></div></div>`).join('');
 }
 
 /* ---------- KONAMI EASTER EGG ---------- */
