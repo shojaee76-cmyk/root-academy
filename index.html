@@ -480,14 +480,19 @@ body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
   will-change: transform;
 }
 .faction-card .fc-art {
-  aspect-ratio: 4/3;
+  aspect-ratio: 1/1;
   display: grid; place-items: center;
   background: var(--paper-2);
   position: relative;
   overflow: hidden;
   border-bottom: 1.5px solid var(--border);
 }
-.faction-card .fc-art svg { width: 70%; height: 70%; filter: drop-shadow(0 6px 8px rgba(60,40,20,.3)); }
+.faction-card .fc-art svg { width: 92%; height: 92%; filter: drop-shadow(0 6px 8px rgba(60,40,20,.3)); }
+.faction-card .fc-art::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--paper-grain);
+  opacity: .25; pointer-events: none;
+}
 .faction-card .fc-art .badge {
   position: absolute; top: 14px; left: 14px;
   font-family: 'JetBrains Mono', monospace;
@@ -624,15 +629,22 @@ body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
   border-radius: var(--cut-mid) var(--cut-mid) 0 0;
 }
 .modal-art {
-  width: 110px; height: 110px;
+  width: 200px; height: 200px;
   background: var(--paper-2);
   border: 1.5px solid var(--ink);
   border-radius: 18px;
   display: grid; place-items: center;
   flex: none;
   box-shadow: var(--sh-1);
+  overflow: hidden;
+  position: relative;
 }
-.modal-art svg { width: 78%; height: 78%; }
+.modal-art::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: var(--paper-grain);
+  opacity: .3; pointer-events: none;
+}
+.modal-art svg { width: 94%; height: 94%; }
 .modal-head .meta { flex: 1; }
 .modal-head h3 {
   font-family: 'Fraunces', serif;
@@ -1238,7 +1250,7 @@ body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
   .hero h1 { font-size: 2.8rem; }
   .marquee-track { font-size: 1.4rem; }
   .modal-head { flex-direction: column; gap: 14px; }
-  .modal-art { width: 80px; height: 80px; }
+  .modal-art { width: 120px; height: 120px; }
   .modal-head h3 { font-size: 1.6rem; }
 }
 </style>
@@ -2015,6 +2027,7 @@ body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
   <p class="disc" style="margin-top:14px; font-size:.7rem; color:var(--ink-3)">© 2026 · root-academy · v2.0 papercut</p>
 </footer>
 
+<script src="faction_art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

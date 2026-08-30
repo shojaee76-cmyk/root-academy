@@ -449,7 +449,7 @@ function renderFactions(){
     return `<article class="card faction-card ${show?'':'hidden'}" data-id="${f.id}" style="color:transparent">
       <div class="fc-art">
         <span class="badge">${f.exp==='base'?'Base':'Exp.'}</span>
-        <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">${FACTION_ART[f.art]||''}</svg>
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${(typeof FACTION_ART_NEW!=='undefined'&&FACTION_ART_NEW[f.art])||(typeof FACTION_ART!=='undefined'&&FACTION_ART[f.art])||''}</svg>
       </div>
       <div class="fc-body">
         <h3>${f.emoji} ${name}</h3>
@@ -483,7 +483,7 @@ document.getElementById('factionSearch').addEventListener('input',renderFactions
 /* ---------- MODAL ---------- */
 function openModal(id){
   const f=FACTIONS.find(x=>x.id===id); if(!f) return;
-  document.getElementById('mArt').innerHTML=`<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">${FACTION_ART[f.art]||''}</svg>`;
+  document.getElementById('mArt').innerHTML=`<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">${(typeof FACTION_ART_NEW!=='undefined'&&FACTION_ART_NEW[f.art])||(typeof FACTION_ART!=='undefined'&&FACTION_ART[f.art])||''}</svg>`;
   document.getElementById('mTitle').textContent=L('f.'+id+'.name');
   document.getElementById('mSub').textContent=L('f.'+id+'.sub');
   document.getElementById('mDiff').textContent=L('f.'+id+'.diff');
