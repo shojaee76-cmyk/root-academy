@@ -53,7 +53,7 @@ en: {
   ex3m1: "+2 Factions", ex3m2: "Hirelings",
   ex4t: "Clockwork & Solo Play", ex4d: "<b>Clockwork Expansion</b> lets you play solo or co-op against automa opponents. <b>Hirelings</b> (Marauder) add semi-cooperative mercenary pieces for 2–3 player games that would otherwise feel thin.",
   ex4m1: "Solo / Co-op", ex4m2: "Variable Count",
-  mapEy: "The Board", mapT: "The Autumn map.", mapR: "Four official Leder Games maps, illustrated by Kyle Ferrin. Switch between them above to see how each expansion's map changes the geometry of the woodland.", mapR2: "Four official Leder Games maps, illustrated by Kyle Ferrin. Switch between them above to see how each expansion's map changes the geometry of the woodland.", mapIdle: "", mapSetup: "Setup", mapFA1: "12 clearings", mapFA1d: "per map (standard)", mapFA2d: "fox, rabbit, mouse", mapFA3d: "divides the woodland", mapFA4d: "slow battles, block build slots", mapFA5d: "Vagabond only", mapS1: "The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.", mapS2: "The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.", mapS3: "The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.", mapS4: "The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.", mapS5: "3 random clearings start with ruins (only the Vagabond can loot them).",
+  mapEy: "The Boards", mapT: "The base woodland.", mapR: "The two base-game boards, Autumn and Winter, redrawn faithfully from the real layouts: twelve clearings, three suits, a river, forests, ruins, and every faction's starting pieces. Switch between them above.", mapR2: "The two base-game boards, Autumn and Winter, redrawn faithfully from the real layouts: twelve clearings, three suits, a river, forests, ruins, and every faction's starting pieces. Switch between them above.", mapIdle: "", mapSetup: "Setup", mapFA1: "12 clearings", mapFA1d: "each board, numbered 1-12", mapFA2d: "fox, rabbit, mouse", mapFA3d: "divides the woodland", mapFA4d: "slow battles, block build slots", mapFA5d: "Vagabond only", mapS1: "The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.", mapS2: "The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.", mapS3: "The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.", mapS4: "The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.", mapS5: "3 random clearings start with ruins (only the Vagabond can loot them).",
   glEy: "Speak Woodland", glT: "Glossary of terms.", glR: "Every term a teaching table gets asked. Search or scroll.",
   glSearch: "Type a word… e.g. ambush, decree, sympathy",
   tlEy: "Tools", tlT: "Teaching & play tools.", tlR: "Five interactive helpers: rules quiz, faction personality quiz, turn checklist, dice roller, and an achievements system.",
@@ -213,7 +213,7 @@ fa: {
   ex3m1: "+۲ جناح", ex3m2: "Hirelings",
   ex4t: "Clockwork و تک‌نفره", ex4d: "<b>Clockwork</b> تک‌نفره/مشارکتی در برابر اتوماتا را ممکن می‌کند. <b>Hirelings</b> مزدورهای نیمه‌مشارکتی برای بازی‌های ۲–۳ نفره که در غیر این صورت نازک می‌شوند.",
   ex4m1: "تک‌نفره/مشارکتی", ex4m2: "تعداد متغیر",
-  mapEy: "صفحه بازی", mapT: "نقشه پاییزی.", mapR: "چهار نقشه رسمی لِدِر گیمز با تصویرگری کایل فرین. در بالا بین آن‌ها جابجا شو تا ببینی هر گسترش چطور هندسه جنگل را تغییر می‌دهد.", mapR2: "چهار نقشه رسمی لِدِر گیمز با تصویرگری کایل فرین. در بالا بین آن‌ها جابجا شو تا ببینی هر گسترش چطور هندسه جنگل را تغییر می‌دهد.", mapIdle: "", mapSetup: "آماده‌سازی", mapFA1: "۱۲ محوطه", mapFA1d: "در هر نقشه (استاندارد)", mapFA2d: "روباه، خرگوش، موش", mapFA3d: "جنگل را تقسیم می‌کند", mapFA4d: "نبردها را کُند می‌کند، اسلات ساخت‌وساز را می‌بندد", mapFA5d: "فقط واگاباند", mapS1: "مارکیز با کارخانه چوب‌بری، کارگاه و سربازخانه در سه محوطه پایین، به‌علاوه ۶ جنگجو و ۸ چوب شروع می‌کند.", mapS2: "اِیری با ۳ لانه، ۲۰ جنگجو و ۰ کارت شروع می‌کند. بازیکنان فرمان را در نوبت اولشان انتخاب می‌کنند.", mapS3: "اتحاد جنگل با ۰ جنگجو و ۱ همدلی شروع می‌کند، در یک محوطه تصادفی پنهان. در آماده‌سازی یک همدلی دوم می‌گیرند.", mapS4: "واگاباند در یک محوطه جنگلی تصادفی، روی صفحه، بدون آیتم اما با ۳ کارت کوئست در دست شروع می‌کند.", mapS5: "۳ محوطه تصادفی با خرابه شروع می‌کنند (فقط واگاباند می‌تواند غارتشان کند).",
+  mapEy: "صفحه‌های بازی", mapT: "جنگل پایه.", mapR: "دو صفحه بازی اصلی، پاییز و زمستان، با وفاداری به چیدمان واقعی بازسازی شده: دوازده محوطه، سه خال، یک رودخانه، جنگل‌ها، خرابه‌ها و قطعات شروع هر جناح. در بالا بین آن‌ها جابجا شو.", mapR2: "دو صفحه بازی اصلی، پاییز و زمستان، با وفاداری به چیدمان واقعی بازسازی شده: دوازده محوطه، سه خال، یک رودخانه، جنگل‌ها، خرابه‌ها و قطعات شروع هر جناح. در بالا بین آن‌ها جابجا شو.", mapIdle: "", mapSetup: "آماده‌سازی", mapFA1: "۱۲ محوطه", mapFA1d: "هر صفحه، شماره‌گذاری ۱ تا ۱۲", mapFA2d: "روباه، خرگوش، موش", mapFA3d: "جنگل را تقسیم می‌کند", mapFA4d: "نبردها را کُند می‌کند، اسلات ساخت‌وساز را می‌بندد", mapFA5d: "فقط واگاباند", mapS1: "مارکیز با کارخانه چوب‌بری، کارگاه و سربازخانه در سه محوطه پایین، به‌علاوه ۶ جنگجو و ۸ چوب شروع می‌کند.", mapS2: "اِیری با ۳ لانه، ۲۰ جنگجو و ۰ کارت شروع می‌کند. بازیکنان فرمان را در نوبت اولشان انتخاب می‌کنند.", mapS3: "اتحاد جنگل با ۰ جنگجو و ۱ همدلی شروع می‌کند، در یک محوطه تصادفی پنهان. در آماده‌سازی یک همدلی دوم می‌گیرند.", mapS4: "واگاباند در یک محوطه جنگلی تصادفی، روی صفحه، بدون آیتم اما با ۳ کارت کوئست در دست شروع می‌کند.", mapS5: "۳ محوطه تصادفی با خرابه شروع می‌کنند (فقط واگاباند می‌تواند غارتشان کند).",
   glEy: "زبان جنگل", glT: "واژه‌نامه اصطلاحات.", glR: "هر اصطلاحی که سر میز آموزش می‌پرسند.",
   glSearch: "یک کلمه بنویس… مثلاً کمین، فرمان، همدلی",
   tlEy: "ابزارها", tlT: "ابزارهای آموزش و بازی.", tlR: "پنج ابزار تعاملی: کوئیز قوانین، کوئیز شخصیت، چک‌لیست نوبت، تاس‌نورد نبرد، و سیستم دستاوردها.",
@@ -438,26 +438,28 @@ hundreds: '<g transform="translate(100,40)"><ellipse cx="0" cy="55" rx="55" ry="
 keepers: '<g transform="translate(100,40)"><ellipse cx="0" cy="55" rx="50" ry="20" fill="currentColor" opacity=".2"/><ellipse cx="0" cy="20" rx="40" ry="32" fill="var(--ink-2)"/><path d="M-30 -15 L-15 -20 L-8 -10 L0 -22 L8 -10 L15 -20 L30 -15 L20 -5 Z" fill="var(--ink-2)"/><ellipse cx="-12" cy="5" rx="6" ry="4" fill="var(--ember)"/><ellipse cx="12" cy="5" rx="6" ry="4" fill="var(--ember)"/><circle cx="0" cy="15" r="2" fill="var(--gold)"/><path d="M-10 25 L0 32 L10 25" stroke="var(--gold)" stroke-width="2" fill="none"/><line x1="-30" y1="45" x2="-30" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="-15" y1="45" x2="-15" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="0" y1="45" x2="0" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="15" y1="45" x2="15" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="30" y1="45" x2="30" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/></g>',
 };
 
-/* Real Kyle Ferrin faction art, served by the RootDatabase CDN.
-   These are the official illustrations from the published game,
-   loaded as WebP. Attribution: art by Kyle Ferrin (Leder Games). */
+/* Real Kyle Ferrin faction art, packaged locally in /assets.
+   Downloaded from The RootDatabase CDN (the official published
+   illustrations), upscaled, white-background removed, converted to
+   transparent WebP. Attribution: art by Kyle Ferrin (Leder Games). */
 const FACTION_IMG_URLS = {
-  cat:      'https://www.therootdatabase.com/media/component_pictures/marquisepic.webp',
-  eyrie:    'https://www.therootdatabase.com/media/component_pictures/eyriepic.webp',
-  alliance: 'https://www.therootdatabase.com/media/component_pictures/Woodlandalliancepic.webp',
-  vagabond: 'https://www.therootdatabase.com/media/component_pictures/vagabondpic.webp',
-  lizard:   'https://www.therootdatabase.com/media/component_pictures/Aiza_Ri_Awan.webp',
-  riverfolk:'https://www.therootdatabase.com/media/component_pictures/Skipper_Magney.webp',
-  duchy:    'https://www.therootdatabase.com/media/component_pictures/undergroundduchypic.webp',
-  corvid:   'https://www.therootdatabase.com/media/component_pictures/corvidpic.webp',
-  hundreds: 'https://www.therootdatabase.com/media/component_pictures/lordofthehundredspic.webp',
-  keepers:  'https://www.therootdatabase.com/media/component_pictures/keeperspic.webp',
+  cat:      'assets/cat.webp',
+  eyrie:    'assets/eyrie.webp',
+  alliance: 'assets/alliance.webp',
+  vagabond: 'assets/vagabond.webp',
+  lizard:   'assets/lizard.webp',
+  riverfolk:'assets/riverfolk.webp',
+  duchy:    'assets/duchy.webp',
+  corvid:   'assets/corvid.webp',
+  hundreds: 'assets/hundreds.webp',
+  keepers:  'assets/keepers.webp',
 };
+/* Real board maps, hand-built as crisp SVG faithful to the actual
+   Autumn and Winter layouts (clearings, suits, river, forests,
+   ruins, starting pieces). Vector = sharp at any size. */
 const MAP_IMG_URLS = {
-  autumn:    'https://www.therootdatabase.com/media/boards/pic3799727.jpg.webp',
-  riverfolk: 'https://www.therootdatabase.com/media/boards/pic4252654.jpg.webp',
-  underworld:'https://www.therootdatabase.com/media/boards/pic4608840.jpg.webp',
-  marauder:  'https://www.therootdatabase.com/media/boards/pic6003595.jpg.webp',
+  autumn:    'assets/map-autumn.svg',
+  winter:    'assets/map-winter.svg',
 };
 
 let factionFilter='all';

@@ -1,0 +1,196 @@
+<svg viewBox="0 0 900 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Root Winter map illustration">
+  <defs>
+    <radialGradient id="winter-sky" cx="50%" cy="20%">
+      <stop offset="0%" stop-color="#c8d8e8"/>
+      <stop offset="60%" stop-color="#a8c0d8"/>
+      <stop offset="100%" stop-color="#88a8c8"/>
+    </radialGradient>
+    <linearGradient id="winter-snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f4f8"/>
+      <stop offset="100%" stop-color="#d8e4ec"/>
+    </linearGradient>
+    <linearGradient id="winter-river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6fb4d8"/>
+      <stop offset="50%" stop-color="#8ec8e4"/>
+      <stop offset="100%" stop-color="#5a9ec4"/>
+    </linearGradient>
+    <pattern id="paper-grain-winter" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="transparent"/>
+      <circle cx="1" cy="1" r=".4" fill="#000" opacity=".05"/>
+      <circle cx="4" cy="3" r=".3" fill="#000" opacity=".04"/>
+    </pattern>
+    <filter id="paper-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".3"/>
+    </filter>
+    <filter id="paper-shadow-deep" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#000" flood-opacity=".4"/>
+    </filter>
+  </defs>
+
+  <!-- Outer paper board -->
+  <rect x="8" y="8" width="884" height="704" rx="16" fill="url(#winter-sky)"/>
+  <rect x="8" y="8" width="884" height="704" rx="16" fill="url(#paper-grain-winter)"/>
+  <rect x="8" y="8" width="884" height="704" rx="16" fill="none" stroke="#2a3a4a" stroke-width="6"/>
+
+  <!-- Snowy ground -->
+  <path d="M 40 300 Q 180 270 320 290 Q 480 310 640 280 Q 760 260 860 300 L 860 700 L 40 700 Z" fill="url(#winter-snow)"/>
+  <path d="M 40 380 Q 200 360 400 375 Q 600 390 780 365 Q 830 360 860 365 L 860 700 L 40 700 Z" fill="#e0ecf2" opacity=".8"/>
+  <path d="M 40 460 Q 220 445 420 455 Q 640 470 860 450 L 860 700 L 40 700 Z" fill="#c8dce8" opacity=".6"/>
+
+  <!-- River down the middle (Winter layout) -->
+  <path d="M 450 40 Q 420 140 470 220 Q 520 300 440 380 Q 380 460 460 540 Q 520 620 480 700"
+        stroke="url(#winter-river)" stroke-width="36" fill="none" stroke-linecap="round" filter="url(#paper-shadow)"/>
+  <path d="M 450 40 Q 420 140 470 220 Q 520 300 440 380 Q 380 460 460 540 Q 520 620 480 700"
+        stroke="#c0e4f4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".5"/>
+  <path d="M 450 40 Q 420 140 470 220 Q 520 300 440 380 Q 380 460 460 540 Q 520 620 480 700"
+        stroke="#3a7a9c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".4" stroke-dasharray="14 10"/>
+
+  <!-- Forest patches -->
+  <g filter="url(#paper-shadow)">
+    <g transform="translate(160,180)">
+      <circle cx="0" cy="0" r="32" fill="#4a6a4a"/>
+      <circle cx="-16" cy="10" r="20" fill="#5a7a54"/>
+      <circle cx="18" cy="8" r="18" fill="#5a7a54"/>
+      <rect x="-3" y="0" width="6" height="32" fill="#3a2a20"/>
+    </g>
+    <g transform="translate(700,500)">
+      <circle cx="0" cy="0" r="34" fill="#4a6a4a"/>
+      <circle cx="-18" cy="10" r="22" fill="#5a7a54"/>
+      <circle cx="20" cy="8" r="20" fill="#5a7a54"/>
+      <rect x="-3" y="0" width="6" height="34" fill="#3a2a20"/>
+    </g>
+  </g>
+
+  <!-- Winter clearings: 4 cols x 3 rows -->
+  <g transform="translate(140,150)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#d4c580" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5eab0"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">1</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">RABBIT</text>
+  </g>
+  <g transform="translate(300,150)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#a8c890" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#d0e8b8"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3a5a2a">2</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">MOUSE</text>
+  </g>
+  <g transform="translate(580,150)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#e8a860" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5d090"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">3</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">FOX</text>
+  </g>
+  <g transform="translate(740,150)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#d4c580" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5eab0"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">4</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">RABBIT</text>
+    <rect x="-10" y="-38" width="20" height="14" rx="3" fill="#8a7a6a" stroke="#3a2a1a" stroke-width="1.5"/>
+    <text x="0" y="-28" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#3a2a1a">RUIN</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(220,290)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#e8a860" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5d090"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">5</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">FOX</text>
+    <rect x="-10" y="-38" width="20" height="14" rx="3" fill="#8a7a6a" stroke="#3a2a1a" stroke-width="1.5"/>
+    <text x="0" y="-28" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#3a2a1a">RUIN</text>
+  </g>
+  <g transform="translate(380,290)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#d4c580" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5eab0"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">6</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">RABBIT</text>
+  </g>
+  <g transform="translate(540,290)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#a8c890" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#d0e8b8"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3a5a2a">7</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">MOUSE</text>
+  </g>
+  <g transform="translate(700,290)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#e8a860" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5d090"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">8</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">FOX</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(140,430)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#a8c890" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#d0e8b8"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3a5a2a">9</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">MOUSE</text>
+  </g>
+  <g transform="translate(300,430)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#d4c580" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5eab0"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">10</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">RABBIT</text>
+  </g>
+  <g transform="translate(580,430)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#d4c580" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5eab0"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">11</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">RABBIT</text>
+  </g>
+  <g transform="translate(740,430)" filter="url(#paper-shadow-deep)">
+    <polygon points="0,-45 39,-22 39,22 0,45 -39,22 -39,-22" fill="#e8a860" stroke="#3a2a1a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#f5d090"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#5a3a1a">12</text>
+    <text x="0" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3a2a1a">FOX</text>
+    <rect x="-10" y="-38" width="20" height="14" rx="3" fill="#8a7a6a" stroke="#3a2a1a" stroke-width="1.5"/>
+    <text x="0" y="-28" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#3a2a1a">RUIN</text>
+  </g>
+
+  <!-- Faction pieces -->
+  <g transform="translate(130,100)" filter="url(#paper-shadow)">
+    <polygon points="0,-12 12,0 0,12 -12,0" fill="#8a3a3a" stroke="#5a2020" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#f0e0d0">R</text>
+  </g>
+  <g transform="translate(290,100)" filter="url(#paper-shadow)">
+    <polygon points="0,-12 12,0 0,12 -12,0" fill="#8a3a3a" stroke="#5a2020" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#f0e0d0">R</text>
+  </g>
+  <g transform="translate(560,110)" filter="url(#paper-shadow)">
+    <polygon points="0,-12 12,0 0,12 -12,0" fill="#8a3a3a" stroke="#5a2020" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#f0e0d0">R</text>
+  </g>
+
+  <g transform="translate(210,640)" filter="url(#paper-shadow)">
+    <rect x="-16" y="-12" width="32" height="24" rx="3" fill="#4a5a6a" stroke="#2a3a4a" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#e8eef0">⚙</text>
+  </g>
+  <g transform="translate(370,640)" filter="url(#paper-shadow)">
+    <rect x="-16" y="-12" width="32" height="24" rx="3" fill="#4a5a6a" stroke="#2a3a4a" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#e8eef0">⚒</text>
+  </g>
+  <g transform="translate(530,640)" filter="url(#paper-shadow)">
+    <rect x="-16" y="-12" width="32" height="24" rx="3" fill="#4a5a6a" stroke="#2a3a4a" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#e8eef0">⚔</text>
+  </g>
+
+  <g transform="translate(180,360)" filter="url(#paper-shadow)">
+    <circle cx="0" cy="0" r="10" fill="#3a6b4a" stroke="#2a4a30" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#e8f0e0">S</text>
+  </g>
+  <g transform="translate(700,220)" filter="url(#paper-shadow)">
+    <circle cx="0" cy="0" r="10" fill="#3a6b4a" stroke="#2a4a30" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#e8f0e0">S</text>
+  </g>
+  <g transform="translate(750,650)" filter="url(#paper-shadow)">
+    <circle cx="0" cy="0" r="10" fill="#3a6b4a" stroke="#2a4a30" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#e8f0e0">S</text>
+  </g>
+
+  <g transform="translate(450,90)" filter="url(#paper-shadow-deep)">
+    <circle cx="0" cy="0" r="13" fill="#b8481a" stroke="#7a2a0a" stroke-width="2.5"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#f5efe0">V</text>
+  </g>
+
+  <g transform="translate(450,690)">
+    <text x="0" y="0" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#2a3a4a" opacity=".85">Winter · the frozen woodland</text>
+  </g>
+</svg>

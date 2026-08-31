@@ -506,21 +506,24 @@ body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
 .faction-card .fc-art {
   aspect-ratio: 1/1;
   display: grid; place-items: center;
-  background: var(--paper-3);
+  background:
+    radial-gradient(ellipse at 50% 60%, var(--paper-2) 0%, var(--paper-3) 70%, transparent 100%),
+    var(--paper-3);
   position: relative;
   overflow: hidden;
   border-bottom: 1.5px solid var(--border);
 }
 .faction-card .fc-art .art {
-  width: 100%; height: 100%;
-  object-fit: cover;
+  width: 86%; height: 86%;
+  object-fit: contain;
   display: block;
-  filter: drop-shadow(0 4px 6px rgba(60,40,20,.25));
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.22));
   transition: transform .35s ease, filter .35s ease;
+  z-index: 2;
 }
 .faction-card:hover .fc-art .art {
-  transform: scale(1.04);
-  filter: drop-shadow(0 6px 12px rgba(60,40,20,.35));
+  transform: scale(1.05);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.3));
 }
 .faction-card .fc-art::after {
   content: ""; position: absolute; inset: 0;
@@ -1082,10 +1085,9 @@ body[lang="fa"] .card h3 { font-family: 'Vazirmatn', serif; }
   overflow: hidden;
   background: var(--paper-3);
   box-shadow: inset 0 2px 8px rgba(0,0,0,.12), var(--sh-2);
-  aspect-ratio: 950 / 744;
 }
 .map-img {
-  width: 100%; height: 100%;
+  width: 100%; height: auto;
   object-fit: contain;
   display: block;
   transition: opacity .35s ease;
@@ -1767,22 +1769,20 @@ body[lang="fa"] .prose ul { padding-left: 0; padding-right: 22px; }
     <div class="card battle-map">
       <div class="map-tabs" id="mapTabs">
         <button class="map-tab active" data-map="autumn">Autumn</button>
-        <button class="map-tab" data-map="riverfolk">Riverfolk</button>
-        <button class="map-tab" data-map="underworld">Underworld</button>
-        <button class="map-tab" data-map="marauder">Marauder</button>
+        <button class="map-tab" data-map="winter">Winter</button>
       </div>
       <div class="map-frame" id="mapFrame">
-        <img id="mapImg" class="map-img" alt="ROOT board map" loading="lazy" src="https://www.therootdatabase.com/media/boards/pic3799727.jpg.webp" />
+        <img id="mapImg" class="map-img" alt="ROOT board map" loading="lazy" src="assets/map-autumn.svg" />
         <div class="map-watermark">Art © Leder Games · Kyle Ferrin</div>
       </div>
     </div>
     </div>
 
     <div class="card">
-      <h3>🗺 <span data-i="mapInfo">The maps</span></h3>
-      <p style="color:var(--ink-2); font-size:.9rem; margin: 6px 0 14px" data-i="mapR2">Four official Leder Games maps, illustrated by Kyle Ferrin. Switch between them above to see how each expansion's map changes the geometry of the woodland.</p>
+      <h3>🗺 <span data-i="mapInfo">The boards</span></h3>
+      <p style="color:var(--ink-2); font-size:.9rem; margin: 6px 0 14px" data-i="mapR2">The two base-game boards, Autumn and Winter, redrawn faithfully from the real layouts: twelve clearings, three suits, a river, forests, ruins, and every faction's starting pieces. Switch between them above.</p>
       <div class="map-facts">
-        <div class="map-fact"><b data-i="mapFA1">12 clearings</b><span data-i="mapFA1d">per map (standard)</span></div>
+        <div class="map-fact"><b data-i="mapFA1">12 clearings</b><span data-i="mapFA1d">each board, numbered 1-12</span></div>
         <div class="map-fact"><b>3 suits</b><span data-i="mapFA2d">fox, rabbit, mouse</span></div>
         <div class="map-fact"><b>1 river</b><span data-i="mapFA3d">divides the woodland</span></div>
         <div class="map-fact"><b>3 forests</b><span data-i="mapFA4d">slow battles, block build slots</span></div>

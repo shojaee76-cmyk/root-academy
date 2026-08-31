@@ -30,10 +30,7 @@
 
 ## 📷 Image attribution
 
-Faction and map art © Leder Games, illustrated by Kyle Ferrin. The game art is loaded as WebP from The Root Database, a community-maintained archive of ROOT game assets. This site is a fan-made educational resource — please support the creators by buying the game at ledergames.com.
-
-- **Base game + expansions**: `https://www.therootdatabase.com/media/component_pictures/*.webp`
-- **Board maps**: `https://www.therootdatabase.com/media/boards/*.webp`
+Faction art © Leder Games, illustrated by Kyle Ferrin. The official illustrations are packaged locally in `/assets` (downloaded from The Root Database, a community-maintained archive), with white backgrounds removed and converted to transparent WebP so they blend into the theme. The board maps are faithful hand-built SVG redraws of the actual Autumn and Winter layouts. This site is a fan-made educational resource — please support the creators by buying the game at ledergames.com.
 
 ## 🚀 Run it
 
@@ -49,6 +46,7 @@ Or deploy instantly on **Netlify**:
 
 - `index.html` — the whole site (structure + papercut styles + inline SVG decorations)
 - `app.js` — bilingual data (EN/FA), factions, glossary, quizzes, dice, achievements, particles, theme/lang toggles, map tab switcher
+- `assets/` — 10 faction illustrations (transparent WebP) + 2 board maps (SVG)
 - `README.md` — this file
 
 ## ⚠️ Disclaimer
