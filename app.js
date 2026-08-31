@@ -53,7 +53,7 @@ en: {
   ex3m1: "+2 Factions", ex3m2: "Hirelings",
   ex4t: "Clockwork & Solo Play", ex4d: "<b>Clockwork Expansion</b> lets you play solo or co-op against automa opponents. <b>Hirelings</b> (Marauder) add semi-cooperative mercenary pieces for 2–3 player games that would otherwise feel thin.",
   ex4m1: "Solo / Co-op", ex4m2: "Variable Count",
-  mapEy: "The Board", mapT: "The Autumn map.", mapR: "A faithful, hand-cut rendition of the standard Autumn map from the base game: twelve clearings, three suits, a river, three forest patches, and the starting pieces of every faction. Click any clearing to see what's there.", mapR2: "Click any clearing on the board to see its suit, what's there at setup, and any notes about it.", mapIdle: "Click a clearing to inspect it.", mapSetup: "Setup", mapS1: "The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.", mapS2: "The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.", mapS3: "The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.", mapS4: "The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.", mapS5: "3 random clearings start with ruins (only the Vagabond can loot them).",
+  mapEy: "The Board", mapT: "The Autumn map.", mapR: "Four official Leder Games maps, illustrated by Kyle Ferrin. Switch between them above to see how each expansion's map changes the geometry of the woodland.", mapR2: "Four official Leder Games maps, illustrated by Kyle Ferrin. Switch between them above to see how each expansion's map changes the geometry of the woodland.", mapIdle: "", mapSetup: "Setup", mapFA1: "12 clearings", mapFA1d: "per map (standard)", mapFA2d: "fox, rabbit, mouse", mapFA3d: "divides the woodland", mapFA4d: "slow battles, block build slots", mapFA5d: "Vagabond only", mapS1: "The Marquise starts with sawmill, workshop, and recruiter in three of the bottom clearings, plus 6 warriors and 8 wood.", mapS2: "The Eyrie starts with 3 roosts, 20 warriors, and 0 cards. Players draft the Decree on their first turn.", mapS3: "The Woodland Alliance starts with 0 warriors and 1 sympathy, hidden in a random clearing. They earn a second sympathy in setup.", mapS4: "The Vagabond starts in a random forest clearing, on the board, with no items but with 3 quest cards in hand.", mapS5: "3 random clearings start with ruins (only the Vagabond can loot them).",
   glEy: "Speak Woodland", glT: "Glossary of terms.", glR: "Every term a teaching table gets asked. Search or scroll.",
   glSearch: "Type a word… e.g. ambush, decree, sympathy",
   tlEy: "Tools", tlT: "Teaching & play tools.", tlR: "Five interactive helpers: rules quiz, faction personality quiz, turn checklist, dice roller, and an achievements system.",
@@ -160,7 +160,7 @@ en: {
   a4t: "Polyglot", a4d: "Switch the language",
   a5t: "Quiz Master", a5d: "Score 8/10 or higher on the Rules Quiz",
   a6t: "Dice Roller", a6d: "Roll the battle dice",
-  a7t: "Cartographer", a7d: "Click 5+ clearings on the map",
+  a7t: "Cartographer", a7d: "Switch between map variants",
   a8t: "Faction Finder", a8d: "Complete the Which Faction Are You? quiz",
   /* footer */
   fMeta: "Fan-Made · Educational · English & فارسی",
@@ -213,7 +213,7 @@ fa: {
   ex3m1: "+۲ جناح", ex3m2: "Hirelings",
   ex4t: "Clockwork و تک‌نفره", ex4d: "<b>Clockwork</b> تک‌نفره/مشارکتی در برابر اتوماتا را ممکن می‌کند. <b>Hirelings</b> مزدورهای نیمه‌مشارکتی برای بازی‌های ۲–۳ نفره که در غیر این صورت نازک می‌شوند.",
   ex4m1: "تک‌نفره/مشارکتی", ex4m2: "تعداد متغیر",
-  mapEy: "صفحه بازی", mapT: "نقشه پاییزی.", mapR: "یک بازسازی دست‌ساز وفادار از نقشه استاندارد پاییز بازی اصلی: دوازده محوطه، سه خال، یک رودخانه، سه تکه جنگل، و قطعات شروع هر جناح. روی هر محوطه کلیک کن تا ببینی چه چیزی آنجاست.", mapR2: "روی هر محوطه روی نقشه کلیک کن تا خال، آیتم‌های شروع، و نکاتش را ببینی.", mapIdle: "برای بررسی روی محوطه کلیک کن.", mapSetup: "آماده‌سازی", mapS1: "مارکیز با کارخانه چوب‌بری، کارگاه و سربازخانه در سه محوطه پایین، به‌علاوه ۶ جنگجو و ۸ چوب شروع می‌کند.", mapS2: "اِیری با ۳ لانه، ۲۰ جنگجو و ۰ کارت شروع می‌کند. بازیکنان فرمان را در نوبت اولشان انتخاب می‌کنند.", mapS3: "اتحاد جنگل با ۰ جنگجو و ۱ همدلی شروع می‌کند، در یک محوطه تصادفی پنهان. در آماده‌سازی یک همدلی دوم می‌گیرند.", mapS4: "واگاباند در یک محوطه جنگلی تصادفی، روی صفحه، بدون آیتم اما با ۳ کارت کوئست در دست شروع می‌کند.", mapS5: "۳ محوطه تصادفی با خرابه شروع می‌کنند (فقط واگاباند می‌تواند غارتشان کند).",
+  mapEy: "صفحه بازی", mapT: "نقشه پاییزی.", mapR: "چهار نقشه رسمی لِدِر گیمز با تصویرگری کایل فرین. در بالا بین آن‌ها جابجا شو تا ببینی هر گسترش چطور هندسه جنگل را تغییر می‌دهد.", mapR2: "چهار نقشه رسمی لِدِر گیمز با تصویرگری کایل فرین. در بالا بین آن‌ها جابجا شو تا ببینی هر گسترش چطور هندسه جنگل را تغییر می‌دهد.", mapIdle: "", mapSetup: "آماده‌سازی", mapFA1: "۱۲ محوطه", mapFA1d: "در هر نقشه (استاندارد)", mapFA2d: "روباه، خرگوش، موش", mapFA3d: "جنگل را تقسیم می‌کند", mapFA4d: "نبردها را کُند می‌کند، اسلات ساخت‌وساز را می‌بندد", mapFA5d: "فقط واگاباند", mapS1: "مارکیز با کارخانه چوب‌بری، کارگاه و سربازخانه در سه محوطه پایین، به‌علاوه ۶ جنگجو و ۸ چوب شروع می‌کند.", mapS2: "اِیری با ۳ لانه، ۲۰ جنگجو و ۰ کارت شروع می‌کند. بازیکنان فرمان را در نوبت اولشان انتخاب می‌کنند.", mapS3: "اتحاد جنگل با ۰ جنگجو و ۱ همدلی شروع می‌کند، در یک محوطه تصادفی پنهان. در آماده‌سازی یک همدلی دوم می‌گیرند.", mapS4: "واگاباند در یک محوطه جنگلی تصادفی، روی صفحه، بدون آیتم اما با ۳ کارت کوئست در دست شروع می‌کند.", mapS5: "۳ محوطه تصادفی با خرابه شروع می‌کنند (فقط واگاباند می‌تواند غارتشان کند).",
   glEy: "زبان جنگل", glT: "واژه‌نامه اصطلاحات.", glR: "هر اصطلاحی که سر میز آموزش می‌پرسند.",
   glSearch: "یک کلمه بنویس… مثلاً کمین، فرمان، همدلی",
   tlEy: "ابزارها", tlT: "ابزارهای آموزش و بازی.", tlR: "پنج ابزار تعاملی: کوئیز قوانین، کوئیز شخصیت، چک‌لیست نوبت، تاس‌نورد نبرد، و سیستم دستاوردها.",
@@ -229,7 +229,7 @@ fa: {
   helperTitle: "📋 چک‌لیست نوبت", helperSub: "هر قدم را با پیشروی گروهت تیک بزن. برای ریست رفرش کن.",
   next: "بعدی ←", retryQuiz: "دوباره",
   mClose: "بستن",
-  "f.m.name": "مارکیز د که‌ت", "f.m.sub": "بازی اصلی · سازنده", "f.m.diff": "★★☆☆☆", "f.m.d": "اشغالگر صنعتی. با ساختن کارگاه، کارخانه چوب‌بری و سربازخانه امتیاز می‌گیرد، با اقتصاد چوب. در ابتدا کنترل زیادی دارد ولی شکننده و واکنشی است.",
+  "f.m.name": "مارکیز د گربه", "f.m.sub": "بازی اصلی · سازنده", "f.m.diff": "★★☆☆☆", "f.m.d": "اشغالگر صنعتی. با ساختن کارگاه، کارخانه چوب‌بری و سربازخانه امتیاز می‌گیرد، با اقتصاد چوب. در ابتدا کنترل زیادی دارد ولی شکننده و واکنشی است.",
   "f.m.loop1": "یک خوشه متراکم از ساختمان‌های هم‌نوع بساز — هرکدام که اضافه کنی امتیاز بیشتر می‌دهد.",
   "f.m.loop2": "چوب‌بری‌هایت را دفاع کن؛ زنجیره چوب را از دست بدهی موتور می‌خوابد.",
   "f.m.score": "با ساختن امتیاز بگیر: هر کارگاه/چوب‌بری/سربازخانه هرچه بیشتر بسازی ارزشش بیشتر است.",
@@ -315,7 +315,7 @@ fa: {
   a4t: "چندزبانه", a4d: "زبان را عوض کن",
   a5t: "استاد کوئیز", a5d: "در کوئیز قوانین ۸/۱۰ یا بیشتر بگیر",
   a6t: "تاس‌نورد", a6d: "تاس‌های نبرد را بنداز",
-  a7t: "نقشه‌کش", a7d: "روی ۵+ شش‌ضلعی در نقشه کلیک کن",
+  a7t: "نقشه‌کش", a7d: "بین نسخه‌های مختلف نقشه جابجا شو",
   a8t: "جناح‌یاب", a8d: "کوئیز «تو کدام جناح هستی؟» را کامل کن",
   fMeta: "هواداری · آموزشی · انگلیسی و فارسی",
   fDisc: "این یک راهنمای غیررسمی و هواداری است. روت طراحی کول ورله، نشر لِدِر گیمز، تصویرگری کایل فرین. قوانین معتبر در قانون روت است. بازی را از ledergames.com بخر. این راهنما برای آموزش و عشق به ساختن ساخته شده.",
@@ -438,6 +438,28 @@ hundreds: '<g transform="translate(100,40)"><ellipse cx="0" cy="55" rx="55" ry="
 keepers: '<g transform="translate(100,40)"><ellipse cx="0" cy="55" rx="50" ry="20" fill="currentColor" opacity=".2"/><ellipse cx="0" cy="20" rx="40" ry="32" fill="var(--ink-2)"/><path d="M-30 -15 L-15 -20 L-8 -10 L0 -22 L8 -10 L15 -20 L30 -15 L20 -5 Z" fill="var(--ink-2)"/><ellipse cx="-12" cy="5" rx="6" ry="4" fill="var(--ember)"/><ellipse cx="12" cy="5" rx="6" ry="4" fill="var(--ember)"/><circle cx="0" cy="15" r="2" fill="var(--gold)"/><path d="M-10 25 L0 32 L10 25" stroke="var(--gold)" stroke-width="2" fill="none"/><line x1="-30" y1="45" x2="-30" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="-15" y1="45" x2="-15" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="0" y1="45" x2="0" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="15" y1="45" x2="15" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/><line x1="30" y1="45" x2="30" y2="60" stroke="var(--ink-2)" stroke-width="2.5"/></g>',
 };
 
+/* Real Kyle Ferrin faction art, served by the RootDatabase CDN.
+   These are the official illustrations from the published game,
+   loaded as WebP. Attribution: art by Kyle Ferrin (Leder Games). */
+const FACTION_IMG_URLS = {
+  cat:      'https://www.therootdatabase.com/media/component_pictures/marquisepic.webp',
+  eyrie:    'https://www.therootdatabase.com/media/component_pictures/eyriepic.webp',
+  alliance: 'https://www.therootdatabase.com/media/component_pictures/Woodlandalliancepic.webp',
+  vagabond: 'https://www.therootdatabase.com/media/component_pictures/vagabondpic.webp',
+  lizard:   'https://www.therootdatabase.com/media/component_pictures/Aiza_Ri_Awan.webp',
+  riverfolk:'https://www.therootdatabase.com/media/component_pictures/Skipper_Magney.webp',
+  duchy:    'https://www.therootdatabase.com/media/component_pictures/undergroundduchypic.webp',
+  corvid:   'https://www.therootdatabase.com/media/component_pictures/corvidpic.webp',
+  hundreds: 'https://www.therootdatabase.com/media/component_pictures/lordofthehundredspic.webp',
+  keepers:  'https://www.therootdatabase.com/media/component_pictures/keeperspic.webp',
+};
+const MAP_IMG_URLS = {
+  autumn:    'https://www.therootdatabase.com/media/boards/pic3799727.jpg.webp',
+  riverfolk: 'https://www.therootdatabase.com/media/boards/pic4252654.jpg.webp',
+  underworld:'https://www.therootdatabase.com/media/boards/pic4608840.jpg.webp',
+  marauder:  'https://www.therootdatabase.com/media/boards/pic6003595.jpg.webp',
+};
+
 let factionFilter='all';
 function renderFactions(){
   const grid=document.getElementById('factionGrid');
@@ -446,13 +468,14 @@ function renderFactions(){
   grid.innerHTML=FACTIONS.map(f=>{
     const name=L('f.'+f.id+'.name'), sub=L('f.'+f.id+'.sub'), diff=L('f.'+f.id+'.diff');
     const show=(factionFilter==='all'||f.exp===factionFilter)&&(!q||name.toLowerCase().includes(q)||sub.toLowerCase().includes(q));
-    return `<article class="card faction-card ${show?'':'hidden'}" data-id="${f.id}" style="color:transparent">
+    const imgUrl = FACTION_IMG_URLS[f.art] || '';
+    return `<article class="card faction-card ${show?'':'hidden'}" data-id="${f.id}">
       <div class="fc-art">
         <span class="badge">${f.exp==='base'?'Base':'Exp.'}</span>
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${(typeof FACTION_ART_NEW!=='undefined'&&FACTION_ART_NEW[f.art])||(typeof FACTION_ART!=='undefined'&&FACTION_ART[f.art])||''}</svg>
+        <img class="art" src="${imgUrl}" alt="${name}" loading="lazy" width="350" height="350" />
       </div>
       <div class="fc-body">
-        <h3>${f.emoji} ${name}</h3>
+        <h3>${name}</h3>
         <div class="tag">${sub}</div>
         <p style="font-size:.88rem">${L('f.'+f.id+'.d')}</p>
         <div class="diff">${diff.split('').map(c=>c==='★'?`<span class="star">★</span>`:`<span>${c}</span>`).join('')}</div>
@@ -483,7 +506,8 @@ document.getElementById('factionSearch').addEventListener('input',renderFactions
 /* ---------- MODAL ---------- */
 function openModal(id){
   const f=FACTIONS.find(x=>x.id===id); if(!f) return;
-  document.getElementById('mArt').innerHTML=`<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">${(typeof FACTION_ART_NEW!=='undefined'&&FACTION_ART_NEW[f.art])||(typeof FACTION_ART!=='undefined'&&FACTION_ART[f.art])||''}</svg>`;
+  const imgUrl = FACTION_IMG_URLS[f.art] || '';
+  document.getElementById('mArt').innerHTML=`<img src="${imgUrl}" alt="${L('f.'+id+'.name')}" style="width:100%;height:100%;object-fit:cover;display:block" />`;
   document.getElementById('mTitle').textContent=L('f.'+id+'.name');
   document.getElementById('mSub').textContent=L('f.'+id+'.sub');
   document.getElementById('mDiff').textContent=L('f.'+id+'.diff');
@@ -720,51 +744,29 @@ document.getElementById('rollBtn')?.addEventListener('click',()=>{ ambushActive=
 document.getElementById('ambushBtn')?.addEventListener('click',()=>{ ambushActive=true; rollDice(); });
 diceEl?.addEventListener('click',()=>{ ambushActive=false; rollDice(); });
 
-/* ---------- ROOT AUTUMN MAP (the real board) ---------- */
-const CLEARING_DATA = {
-  1: {suit:'fox',    emoji:'🦊', adj:[2,4,5], notes:{en:"A central fox clearing. Battles here are usually pivotal. Marquise sawmills work here, and Eyrie roosts are common targets.", fa:"یک محوطه روباه مرکزی. نبردها اینجا معمولاً تعیین‌کننده‌اند. کارخانه‌های چوب‌بری مارکیز اینجا کار می‌کنند و لانه‌های اِیری هدف‌های رایج‌اند."}},
-  2: {suit:'rabbit', emoji:'🐇', adj:[1,3,5,6], notes:{en:"A quiet rabbit clearing. Birdsong Woods sits adjacent — the Eyrie often roost here.", fa:"یک محوطه خرگوش آرام. جنگل بردسانگ مجاور است — اِیری اغلب اینجا لانه می‌سازد."}},
-  3: {suit:'river',  emoji:'〰️', adj:[2,6], notes:{en:"A river clearing — slow, dangerous to cross, home to the otters (Riverfolk expansion). Players must take an extra move to exit.", fa:"یک محوطه رودخانه — کُند، خطرناک برای عبور، خانه سمورها (گسترش ریورفالک). بازیکنان برای خروج باید یک حرکت اضافی انجام دهند."}},
-  4: {suit:'mouse',  emoji:'🐭', adj:[1,5,7], notes:{en:"A mouse clearing near the center. Workshops craft here. Sympathy tokens often land here because the Alliance hides in mouse clearings.", fa:"یک محوطه موش نزدیک مرکز. کارگاه‌ها اینجا می‌سازند. توکن‌های همدلی اغلب اینجا می‌افتند چون اتحاد در محوطه‌های موش پنهان می‌شود."}},
-  5: {suit:'fox',    emoji:'🦊', adj:[1,2,4,6,8], notes:{en:"The most-connected clearing on the map. A fox clearing deep in the woodland. Famous for being a battle nexus.", fa:"پر ارتباط‌ترین محوطه نقشه. یک محوطه روباه در اعماق جنگل. به خاطر نبردهای بی‌شمارش مشهور است."}},
-  6: {suit:'rabbit', emoji:'🐇', adj:[2,3,5,8,9], notes:{en:"A rabbit clearing. The forest patch here slows attackers. A common Eyrie defender's location.", fa:"یک محوطه خرگوش. تکه جنگل اینجا مهاجمان را کُند می‌کند. مکان رایج مدافعان اِیری."}},
-  7: {suit:'river',  emoji:'〰️', adj:[4,8,10], notes:{en:"A river clearing on the lower-left of the map. Slows battles and provides cover for whoever holds it.", fa:"یک محوطه رودخانه در پایین-چپ نقشه. نبردها را کُند می‌کند و پوشش کسی که آن را نگه دارد می‌دهد."}},
-  8: {suit:'rabbit', emoji:'🐇', adj:[5,6,7,9,11], notes:{en:"A central rabbit clearing. The forest patch here is famous — it's where the Vagabond often starts in setup.", fa:"یک محوطه خرگوش مرکزی. تکه جنگل اینجا معروف است — واگاباند اغلب در شروع بازی اینجاست."}},
-  9: {suit:'mouse',  emoji:'🐭', adj:[6,8,12], notes:{en:"A mouse clearing. Sympathy is often planted here. The Marquise's recruiter can score with mouse cards here.", fa:"یک محوطه موش. همدلی اغلب اینجا کاشته می‌شود. سربازخانه مارکیز با کارت‌های موش اینجا امتیاز می‌گیرد."}},
-  10:{suit:'rabbit', emoji:'🐇', adj:[7,11], notes:{en:"A bottom-row rabbit clearing. The Marquise places a building here in setup, so it's the Cat's home turf.", fa:"یک محوطه خرگوش در ردیف پایین. مارکیز در شروع یک ساختمان اینجا می‌گذارد، پس خانه که‌ت است."}},
-  11:{suit:'river',  emoji:'〰️', adj:[8,10,12], notes:{en:"A central-bottom river clearing. The Marquise workshop stands here at setup. The river protects the workshop from rush attacks.", fa:"یک محوطه رودخانه مرکز-پایین. کارگاه مارکیز در شروع اینجاست. رودخانه کارگاه را از حملات سریع محافظت می‌کند."}},
-  12:{suit:'fox',    emoji:'🦊', adj:[9,11], notes:{en:"A fox clearing in the bottom-right. The Marquise recruiter starts here. Fox clearings are worth more points for the Cat's engine.", fa:"یک محوطه روباه در پایین-راست. سربازخانه مارکیز در شروع اینجاست. محوطه‌های روباه برای موتور که‌ت امتیاز بیشتری دارند."}},
-};
-function suitName(s){
-  return s==='fox'?(currentLang==='fa'?'روباه':'Fox'):s==='rabbit'?(currentLang==='fa'?'خرگوش':'Rabbit'):s==='mouse'?(currentLang==='fa'?'موش':'Mouse'):s==='river'?(currentLang==='fa'?'رودخانه':'River'):'';
-}
-function renderRootBoard(){
-  document.querySelectorAll('#rootBoard .hex-grp').forEach(g=>{
-    g.style.cursor='pointer';
-    g.addEventListener('click',()=>{
-      const n=+g.dataset.clearing;
-      const d=CLEARING_DATA[n]; if(!d) return;
-      const el=document.getElementById('clearingDetail');
-      const isFa=currentLang==='fa';
-      const note=d.notes[isFa?'fa':'en'];
-      const adj=d.adj.map(a=>`#${a} ${CLEARING_DATA[a].emoji} ${suitName(CLEARING_DATA[a].suit)}`).join(isFa?' · ':' · ');
-      el.innerHTML=`
-        <div class="cd-head">
-          <span class="cd-emoji">${d.emoji}</span>
-          <span class="cd-title">${isFa?`محوطه ${n}`:`Clearing ${n}`} · ${suitName(d.suit)}</span>
-        </div>
-        <p class="cd-note">${note}</p>
-        <div class="cd-adj"><b>${isFa?'همسایه‌ها':'Adjacent'}:</b> ${adj}</div>
-        <div class="cd-tip">${isFa?'نکته: این نقشه وفادارانه از نقشه پاییز اصلی بازسازی شده. شماره‌گذاری محوطه‌ها و الگوی خال‌ها از بازی الهام گرفته شده است.':'Tip: this map is a faithful hand-cut rendition of the base-game Autumn map. Clearing numbers and suit pattern are inspired by the real board.'}</div>
-      `;
-      el.classList.add('show');
-      window._clickedClearings=window._clickedClearings||new Set();
-      window._clickedClearings.add(n);
-      if(window._clickedClearings.size>=5) unlockAchievement('a7');
+/* ---------- ROOT MAPS — real Kyle Ferrin art from RootDatabase CDN ---------- */
+function initMapTabs(){
+  const tabs = document.querySelectorAll('.map-tab');
+  const img  = document.getElementById('mapImg');
+  if(!tabs.length || !img) return;
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      if(tab.classList.contains('active')) return; // only fire on first switch
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.dataset.map;
+      const url = MAP_IMG_URLS[key];
+      if(!url) return;
+      img.classList.add('loading');
+      const tmp = new Image();
+      tmp.onload = ()=>{ img.src = url; img.classList.remove('loading'); };
+      tmp.src = url;
+      // Award the Cartographer achievement for any map switch
+      unlockAchievement('a7');
     });
   });
 }
-renderRootBoard();
+initMapTabs();
 
 /* ---------- ACHIEVEMENTS ---------- */
 const ACH=[
